@@ -1,0 +1,26 @@
+{
+ "desc": "3D voxel ghost tech demo",
+ "models": {
+  "assets/ghost.png": "models/ghost.glb",
+  "assets/ghost_round.png": "models/ghost.glb",
+  "assets/ghost_square.png": "models/ghost.glb",
+  "assets/ghost_cat.png": "models/ghost.glb",
+  "assets/ghost_dog.png": "models/ghost.glb",
+  "assets/ghost_person.png": "models/ghost.glb",
+  "assets/mon_hatman_a.png": "models/ghost.glb",
+  "assets/mon_hatman_b.png": "models/ghost.glb",
+  "assets/mon_hatman_c.png": "models/ghost.glb",
+  "assets/mon_doll_a.png": "models/ghost.glb",
+  "assets/mon_doll_b.png": "models/ghost.glb",
+  "assets/mon_doll_c.png": "models/ghost.glb",
+  "assets/mon_tvghost_a.png": "models/ghost.glb",
+  "assets/mon_tvghost_b.png": "models/ghost.glb",
+  "assets/mon_tvghost_c.png": "models/ghost.glb",
+  "assets/mon_hand_a.png": "models/ghost.glb",
+  "assets/mon_hand_b.png": "models/ghost.glb",
+  "assets/mon_hand_c.png": "models/ghost.glb",
+  "assets/mon_portrait_a.png": "models/ghost.glb",
+  "assets/mon_portrait_b.png": "models/ghost.glb",
+  "assets/mon_portrait_c.png": "models/ghost.glb"
+ }
+}

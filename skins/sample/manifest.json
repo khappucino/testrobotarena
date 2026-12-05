@@ -1,0 +1,14 @@
+{
+ "files": [
+  "assets/ghost.png",
+  "assets/ghost_cat.png",
+  "assets/ghost_dog.png",
+  "assets/ghost_fist.png",
+  "assets/ghost_person.png",
+  "assets/ghost_round.png",
+  "assets/ghost_square.png"
+ ],
+ "style": {
+  "desc": "pipeline demo: pink phantoms"
+ }
+}

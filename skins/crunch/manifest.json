@@ -1,0 +1,26 @@
+{
+ "files": [
+  "assets/ceiling.png",
+  "assets/chancla.png",
+  "assets/demon.png",
+  "assets/floor.png",
+  "assets/geist.png",
+  "assets/ghost.png",
+  "assets/ghost_cat.png",
+  "assets/ghost_dog.png",
+  "assets/ghost_person.png",
+  "assets/ghost_round.png",
+  "assets/ghost_square.png",
+  "assets/item_pan.png",
+  "assets/item_plant.png",
+  "assets/item_pot.png",
+  "assets/pet_cat.png",
+  "assets/pet_dog.png",
+  "assets/wall.png",
+  "assets/wood.png"
+ ],
+ "style": {
+  "filter": "nearest",
+  "desc": "chunky low-res retro pixels"
+ }
+}

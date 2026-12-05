@@ -1,0 +1,16 @@
+{
+ "skins": [
+  "arcade",
+  "crunch",
+  "polaroid",
+  "sample",
+  "voxel"
+ ],
+ "descs": {
+  "arcade": "painted low-poly 3D models, 90s arcade",
+  "crunch": "chunky low-res retro pixels",
+  "polaroid": "photoreal 80s Polaroid monsters",
+  "sample": "pipeline demo: pink phantoms",
+  "voxel": "3D voxel ghost tech demo"
+ }
+}
