@@ -1,0 +1,26 @@
+{
+  "stem": "boss_squid",
+  "level": "river",
+  "cols": 8,
+  "rows": 4,
+  "cell": 320,
+  "gutter": 3,
+  "totalFrames": 32,
+  "fps": 24,
+  "nativeKeyframes": {
+    "side": 4,
+    "maw": 4
+  },
+  "states": {
+    "side": {
+      "start": 0,
+      "count": 16,
+      "fps": 24
+    },
+    "maw": {
+      "start": 16,
+      "count": 16,
+      "fps": 24
+    }
+  }
+}

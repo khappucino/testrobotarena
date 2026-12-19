@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RobotoArena — 35mm Enemy &amp; Level Gallery</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --card: #131722;
+      --sub: #0f131c;
+      --border: #232a3b;
+      --fg: #eef2ff;
+      --muted: #8b95ad;
+      --primary: #5b8cff;
+      --success: #34d399;
+      --warning: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1280px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .muted { color: var(--muted); }
+    .xs { font-size: 12px; }
+    .label-up { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+    h1 { margin: 4px 0 0; font-size: 20px; font-weight: 700; }
+    h2 { margin: 0; font-size: 15px; font-weight: 700; }
+    .btn {
+      cursor: pointer; border: 1px solid var(--border); background: var(--sub); color: var(--muted);
+      padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn:hover:not(.on) { color: var(--fg); border-color: #3a4663; }
+    input.search {
+      background: var(--sub); color: var(--fg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 11px; font-size: 12px; width: 210px; max-width: 100%;
+    }
+    .pill { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 600; background: var(--card); border: 1px solid var(--border); }
+    .pill.ok { color: var(--success); }
+    .pill.warn { color: var(--warning); }
+    .pill.anim { color: var(--primary); border-color: rgba(91,140,255,.45); background: rgba(91,140,255,.12); }
+    .pill.dim { color: var(--muted); }
+
+    /* Level Ref Grid */
+    .ref-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 960px) { .ref-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .ref-grid { grid-template-columns: 1fr; } body { padding: 12px; } }
+    .ref-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+      display: flex; flex-direction: column; cursor: pointer; transition: border-color .15s, transform .15s;
+    }
+    .ref-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .ref-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: #07090d; }
+    .ref-meta { padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+
+    /* Enemy Sprite Grid */
+    .lvl-section { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+    .sprite-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+    .sp-card {
+      background: var(--sub); border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+      cursor: pointer; transition: border-color .15s, transform .15s; display: flex; flex-direction: column; position: relative;
+    }
+    .sp-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .sp-stage {
+      width: 100%; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; padding: 8px;
+      background: radial-gradient(circle at 35% 30%, #232a3b 0%, #0b0e16 75%); position: relative;
+    }
+    .sp-stage.checker, .lb-stage.checker {
+      background-image: linear-gradient(45deg, #1b2030 25%, transparent 25%),
+        linear-gradient(-45deg, #1b2030 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1b2030 75%),
+        linear-gradient(-45deg, transparent 75%, #1b2030 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      background-color: #111520;
+    }
+    .sp-stage img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+    .anim-badge {
+      position: absolute; top: 6px; right: 6px; font-size: 10px; font-weight: 700;
+      padding: 2px 6px; border-radius: 6px; background: rgba(15, 19, 28, .88);
+      border: 1px solid rgba(91,140,255,.55); color: #8cb2ff; backdrop-filter: blur(4px);
+    }
+    .sp-cap { padding: 7px 9px; border-top: 1px solid var(--border); font-size: 11px; }
+    .sp-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Lightbox */
+    .lb {
+      position: fixed; inset: 0; background: rgba(5, 7, 12, .94); z-index: 999;
+      display: none; flex-direction: column; align-items: center; justify-content: flex-start;
+      padding: max(18px, 4vh) 16px 20px; gap: 10px; overflow-y: auto;
+      --stage-sz: min(460px, 52vh, 88vw);
+    }
+    .lb.open { display: flex; }
+    .lb-stage {
+      flex: 0 0 auto;
+      width: var(--stage-sz);
+      height: var(--stage-sz);
+      display: flex; align-items: center; justify-content: center; padding: 12px;
+      border-radius: 12px; border: 1px solid var(--border);
+      background: radial-gradient(circle at 35% 30%, #232a3b 0%, #090b12 75%);
+      overflow: hidden;
+    }
+    .lb-stage.wide {
+      width: min(920px, 92vw);
+      height: min(518px, 58vh, calc(92vw * 9 / 16));
+      padding: 0; background: #07090d;
+    }
+    .lb-stage img, .lb-stage canvas {
+      width: 100%; height: 100%; object-fit: contain; display: block;
+    }
+    .lb-bar {
+      flex: 0 0 auto;
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; max-width: 96vw;
+    }
+    .lb-bar.nowrap { flex-wrap: nowrap; }
+    .lb-title {
+      flex: 0 0 auto;
+      width: min(860px, 94vw); height: 20px; line-height: 20px;
+      text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .lb-frame-label {
+      flex: 0 0 auto;
+      width: 100%; height: 20px; line-height: 20px; text-align: center;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .lb-anim-panel {
+      flex: 0 0 auto;
+      display: none; flex-direction: column; align-items: center; gap: 8px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; max-width: min(860px, 94vw); width: 100%;
+    }
+    .lb-anim-panel.show { display: flex; }
+    .filmstrip {
+      display: flex; align-items: center; gap: 6px;
+      overflow-x: scroll; overflow-y: hidden;
+      width: 100%; height: 84px; padding: 4px 2px;
+      scrollbar-gutter: stable;
+    }
+    .thumb {
+      flex: 0 0 auto; width: 58px; height: 66px; border-radius: 7px; border: 2px solid var(--border);
+      background: var(--sub); padding: 3px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    }
+    .thumb.active { border-color: var(--primary); background: rgba(91,140,255,.16); }
+    .thumb img { width: 46px; height: 46px; object-fit: contain; display: block; }
+    .thumb span { font-size: 9px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 52px; }
+    .thumb.active span { color: var(--fg); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="row" style="align-items:flex-start;">
+        <div>
+          <div class="label-up">RobotoArena · Photorealistic 35mm Visual Archive</div>
+          <h1>New Enemy &amp; Level Style Gallery</h1>
+          <div id="subline" class="xs muted" style="margin-top:4px;">Loading live gallery…</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="./progress.html" class="btn">← Progress Meter</a>
+          <a href="./evolution.html" class="btn">Evolution ↗</a>
+          <a href="./" class="btn">Play Game ↗</a>
+          <a href="./compendium/realistic.html" class="btn">Old Realistic Models ↗</a>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;" id="tabs">
+          <button data-tab="enemies" class="btn on">35mm Enemies &amp; Bosses</button>
+          <button data-tab="levels" class="btn">38 Level Style Refs</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button id="bgToggle" class="btn">Stage: Spotlight</button>
+          <input id="searchBox" class="search" type="search" placeholder="Filter level or monster…" />
+        </div>
+      </div>
+
+      <div id="levelChips" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;"></div>
+    </div>
+
+    <div id="content"></div>
+  </div>
+
+  <!-- Detail & Animation Lightbox -->
+  <div id="lightbox" class="lb">
+    <div id="lbStage" class="lb-stage">
+      <img id="lbImg" src="" alt="" />
+      <canvas id="lbCanvas" width="384" height="384" style="display:none;"></canvas>
+    </div>
+    <div id="lbTitle" class="mono xs lb-title"></div>
+    <div class="lb-bar nowrap">
+      <button id="lbPrev" class="btn">← Prev</button>
+      <button id="lbNext" class="btn">Next →</button>
+      <button id="lbBg" class="btn">Checker</button>
+      <button id="lbClose" class="btn">Close</button>
+    </div>
+    <div id="lbAnimPanel" class="lb-anim-panel">
+      <div id="animFrameLabel" class="mono xs lb-frame-label">—</div>
+      <div class="lb-bar nowrap">
+        <button id="animPlayBtn" class="btn on" style="min-width:86px;justify-content:center;">⏸ Pause</button>
+        <button id="animStepPrev" class="btn">◀ Frame</button>
+        <button id="animStepNext" class="btn">Frame ▶</button>
+      </div>
+      <div class="lb-bar nowrap" id="speedBtns">
+        <button data-speed="0.25" class="btn">0.25×</button>
+        <button data-speed="0.5" class="btn">0.5×</button>
+        <button data-speed="1" class="btn on">1×</button>
+        <button data-speed="2" class="btn">2×</button>
+      </div>
+      <div id="stateChips" class="lb-bar"></div>
+      <div id="filmstrip" class="filmstrip"></div>
+    </div>
+  </div>
+
+  <script>
+    let DATA = null;
+    let tab = 'enemies';
+    let selectedLevel = 'all';
+    let checkerBg = false;
+    let query = '';
+    let lbItems = [];
+    let lbIndex = 0;
+
+    // Animation loop state inside Lightbox
+    let animAllFrames = [];
+    let animFrames = [];
+    let animAtlas = null;      // { url, cols, rows, cell, fps, img } when playing a 24fps WebP atlas
+    let animStateFilter = 'all';
+    let animCursor = 0;
+    let animPlaying = true;
+    let animSpeed = 1;
+    let animTimer = null;
+
+    function fmtName(file) {
+      return file
+        .replace(/_idle_0\.png$/, '')
+        .replace(/\.png$/, '')
+        .replace(/^(mon|boss|demon|geist|pet|item)_/, '')
+        .replace(/_/g, ' ')
+        .replace(/\b\w/g, c => c.toUpperCase());
+    }
+    function roleBadge(file) {
+      if (file.startsWith('boss_')) return '<span class="pill warn">Boss</span>';
+      if (file.startsWith('demon_') || file.startsWith('geist_')) return '<span class="pill warn">Miniboss</span>';
+      if (file.startsWith('pet_')) return '<span class="pill ok">Pet</span>';
+      if (file.startsWith('item_')) return '<span class="pill dim">Item</span>';
+      return '<span class="pill dim">Enemy</span>';
+    }
+
+    function stopAnim() {
+      if (animTimer) { clearTimeout(animTimer); animTimer = null; }
+    }
+
+    function baseFps() {
+      if (animAtlas) {
+        const fr = animFrames[animCursor];
+        if (fr && fr.fps) return fr.fps;
+        if (animStateFilter === 'idle') return 12.0;
+        return animAtlas.fps || 24.0;
+      }
+      if (animAllFrames.length >= 20) {
+        return animStateFilter === 'idle' ? 5.0 : 11.0;
+      }
+      return animAllFrames.length >= 8 ? 6.5 : 2.2;
+    }
+
+    function startAnimTimer() {
+      stopAnim();
+      if (!animPlaying || animFrames.length <= 1) return;
+      const curFr = animFrames[animCursor];
+      const nextCursor = (animCursor + 1) % animFrames.length;
+      const nextFr = animFrames[nextCursor];
+      const isEndOfClip = nextCursor === 0 || (curFr && nextFr && curFr.state !== nextFr.state);
+      const isOneShot = curFr && (curFr.state === 'attack' || curFr.state === 'death' || curFr.state === 'pain');
+      let intervalMs = Math.max(20, Math.round(1000 / (baseFps() * animSpeed)));
+      if (isEndOfClip && isOneShot) {
+        intervalMs += Math.round(320 / Math.max(0.25, animSpeed));
+      }
+      animTimer = setTimeout(() => {
+        animCursor = nextCursor;
+        renderAnimFrame();
+        if (animPlaying) startAnimTimer();
+      }, intervalMs);
+    }
+
+    function renderAnimFrame() {
+      if (!animFrames.length) return;
+      const fr = animFrames[animCursor];
+      const imgEl = document.getElementById('lbImg');
+      const cvsEl = document.getElementById('lbCanvas');
+      if (animAtlas && animAtlas.img && animAtlas.img.complete && animAtlas.img.naturalWidth > 0) {
+        imgEl.style.display = 'none';
+        cvsEl.style.display = 'block';
+        const cell = animAtlas.cell || 384;
+        if (cvsEl.width !== cell || cvsEl.height !== cell) {
+          cvsEl.width = cell;
+          cvsEl.height = cell;
+        }
+        const ctx = cvsEl.getContext('2d');
+        ctx.clearRect(0, 0, cell, cell);
+        const c = fr.idx % animAtlas.cols;
+        const r = Math.floor(fr.idx / animAtlas.cols);
+        ctx.drawImage(animAtlas.img, c * cell, r * cell, cell, cell, 0, 0, cell, cell);
+      } else if (fr.file) {
+        cvsEl.style.display = 'none';
+        imgEl.style.display = 'block';
+        imgEl.src = `./skins/realistic/assets/${fr.file}`;
+      }
+      const fpsTag = animAtlas ? ` · ${Math.round(baseFps() * animSpeed)}fps` : '';
+      document.getElementById('animFrameLabel').textContent = `${fr.label} (${animCursor + 1}/${animFrames.length})${fpsTag}`;
+      document.querySelectorAll('#filmstrip .thumb').forEach((el, idx) => {
+        el.classList.toggle('active', idx === animCursor);
+      });
+    }
+
+    function applyStateFilter(state, startFile) {
+      animStateFilter = state;
+      animFrames = state === 'all' ? animAllFrames : animAllFrames.filter(f => f.state === state);
+      if (!animFrames.length) animFrames = animAllFrames;
+      const startIdx = startFile ? animFrames.findIndex(f => f.file === startFile) : 0;
+      animCursor = startIdx >= 0 ? startIdx : 0;
+
+      // Render state chips
+      const states = [...new Set(animAllFrames.map(f => f.state))];
+      const sc = document.getElementById('stateChips');
+      if (states.length > 1) {
+        sc.style.display = 'flex';
+        sc.innerHTML = [
+          `<button data-st="all" class="btn ${animStateFilter === 'all' ? 'on' : ''}">All (${animAllFrames.length})</button>`,
+          ...states.map(s => {
+            const cnt = animAllFrames.filter(f => f.state === s).length;
+            const lbl = s.charAt(0).toUpperCase() + s.slice(1);
+            return `<button data-st="${s}" class="btn ${animStateFilter === s ? 'on' : ''}">${lbl} (${cnt})</button>`;
+          })
+        ].join('');
+        sc.querySelectorAll('button').forEach(b => {
+          b.addEventListener('click', () => applyStateFilter(b.dataset.st));
+        });
+      } else {
+        sc.style.display = 'none';
+      }
+
+      // Render filmstrip
+      const strip = document.getElementById('filmstrip');
+      if (animAtlas) {
+        const cols = animAtlas.cols, rows = animAtlas.rows;
+        strip.innerHTML = animFrames.map((f, i) => {
+          const c = f.idx % cols;
+          const r = Math.floor(f.idx / cols);
+          const px = cols > 1 ? (c / (cols - 1)) * 100 : 0;
+          const py = rows > 1 ? (r / (rows - 1)) * 100 : 0;
+          return `
+            <div class="thumb ${i === animCursor ? 'active' : ''}" data-i="${i}" title="${f.label}">
+              <div style="width:44px;height:44px;background-image:url('${animAtlas.url}');background-size:${cols*100}% ${rows*100}%;background-position:${px}% ${py}%;background-repeat:no-repeat;"></div>
+              <span>${f.label}</span>
+            </div>`;
+        }).join('');
+      } else {
+        strip.innerHTML = animFrames.map((f, i) => `
+          <div class="thumb ${i === animCursor ? 'active' : ''}" data-i="${i}" title="${f.file}">
+            <img src="./skins/realistic/assets/${f.file}" alt="${f.label}" />
+            <span>${f.label}</span>
+          </div>`).join('');
+      }
+      strip.querySelectorAll('.thumb').forEach(el => {
+        el.addEventListener('click', () => {
+          animCursor = Number(el.dataset.i);
+          renderAnimFrame();
+          if (animPlaying) startAnimTimer();
+        });
+      });
+
+      renderAnimFrame();
+      startAnimTimer();
+    }
+
+    function openLightbox(items, idx) {
+      lbItems = items;
+      lbIndex = idx;
+      showLb();
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function showLb() {
+      stopAnim();
+      if (!lbItems.length) return;
+      const it = lbItems[lbIndex];
+      const stage = document.getElementById('lbStage');
+      const imgEl = document.getElementById('lbImg');
+      const cvsEl = document.getElementById('lbCanvas');
+      stage.classList.toggle('wide', !!it.isRef);
+      stage.classList.toggle('checker', !it.isRef && checkerBg);
+      document.getElementById('lbBg').style.display = it.isRef ? 'none' : 'inline-flex';
+      document.getElementById('lbTitle').textContent = `${it.label} (${lbIndex + 1}/${lbItems.length})`;
+
+      const rawAnim = (!it.isRef && it.file && DATA && DATA.anims && DATA.anims[it.file]) || null;
+      const panel = document.getElementById('lbAnimPanel');
+      if (rawAnim && !Array.isArray(rawAnim) && rawAnim.atlas && rawAnim.frames && rawAnim.frames.length > 1) {
+        const atlasUrl = `./skins/realistic/assets/${rawAnim.atlas}`;
+        const im = new Image();
+        animAtlas = { url: atlasUrl, cols: rawAnim.cols, rows: rawAnim.rows, cell: rawAnim.cell, fps: rawAnim.fps || 24, img: im };
+        animAllFrames = rawAnim.frames;
+        animPlaying = true;
+        document.getElementById('animPlayBtn').textContent = '⏸ Pause';
+        document.getElementById('animPlayBtn').classList.add('on');
+        panel.classList.add('show');
+        imgEl.style.display = 'block';
+        cvsEl.style.display = 'none';
+        imgEl.src = it.src;
+        im.onload = () => { renderAnimFrame(); };
+        im.src = atlasUrl;
+        applyStateFilter('walk', null);
+      } else if (Array.isArray(rawAnim) && rawAnim.length > 1) {
+        animAtlas = null;
+        cvsEl.style.display = 'none';
+        imgEl.style.display = 'block';
+        animAllFrames = rawAnim;
+        animPlaying = true;
+        document.getElementById('animPlayBtn').textContent = '⏸ Pause';
+        document.getElementById('animPlayBtn').classList.add('on');
+        panel.classList.add('show');
+        rawAnim.forEach(f => { const im = new Image(); im.src = `./skins/realistic/assets/${f.file}`; });
+        applyStateFilter('all', it.file);
+      } else {
+        animAtlas = null;
+        animAllFrames = [];
+        animFrames = [];
+        panel.classList.remove('show');
+        cvsEl.style.display = 'none';
+        imgEl.style.display = 'block';
+        imgEl.src = it.src;
+      }
+    }
+
+    function closeLb() {
+      stopAnim();
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    function renderChips() {
+      const box = document.getElementById('levelChips');
+      if (tab !== 'enemies') { box.style.display = 'none'; return; }
+      box.style.display = 'flex';
+      const withSprites = DATA.levels.filter(l => l.sprites && l.sprites.length > 0);
+      const chips = [
+        `<button data-lvl="all" class="btn ${selectedLevel === 'all' ? 'on' : ''}">All Shipped (${withSprites.length} levels)</button>`,
+        ...withSprites.map(l =>
+          `<button data-lvl="${l.slug}" class="btn ${selectedLevel === l.slug ? 'on' : ''}">${l.num}. ${l.slug} (${l.sprites.length}/${l.castTotal})</button>`
+        )
+      ];
+      box.innerHTML = chips.join('');
+      box.querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => {
+          selectedLevel = b.dataset.lvl;
+          renderChips();
+          render();
+        });
+      });
+    }
+
+    function render() {
+      if (!DATA) return;
+      const q = query.trim().toLowerCase();
+      const root = document.getElementById('content');
+
+      if (tab === 'levels') {
+        const items = DATA.levels.filter(l =>
+          !q || l.slug.includes(q) || l.title.toLowerCase().includes(q) || String(l.num) === q
+        );
+        const lbList = items.map(l => ({
+          src: `./gallery_refs/${l.slug}_ref.jpg`,
+          label: `${l.num}. ${l.title} (${l.refOptA ? 'Option A' : 'v1'})`,
+          isRef: true
+        }));
+        root.innerHTML = `<div class="ref-grid">${items.map((l, i) => `
+          <div class="ref-card" data-idx="${i}">
+            <img loading="lazy" src="./gallery_refs/${l.slug}_ref.jpg" alt="${l.title}" />
+            <div class="ref-meta">
+              <div class="row xs">
+                <strong>${l.num}. ${l.title}</strong>
+                <span class="mono muted">${l.castDone}/${l.castTotal}</span>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <span class="pill ok">3D PBR</span>
+                <span class="pill ${l.refOptA ? 'ok' : 'dim'}">${l.refOptA ? 'Option A Ref' : 'v1 Ref (Queued)'}</span>
+                ${l.sprites.length ? `<span class="pill ok">${l.sprites.length} 35mm Sprites</span>` : '<span class="pill dim">Cast Queued</span>'}
+              </div>
+            </div>
+          </div>`).join('')}</div>`;
+        root.querySelectorAll('.ref-card').forEach(el => {
+          el.addEventListener('click', () => openLightbox(lbList, Number(el.dataset.idx)));
+        });
+        return;
+      }
+
+      // Enemies tab
+      const lvls = DATA.levels.filter(l => l.sprites && l.sprites.length > 0 && (selectedLevel === 'all' || l.slug === selectedLevel));
+      const allVisible = [];
+      const sections = lvls.map(l => {
+        const sp = l.sprites.filter(f => !q || f.toLowerCase().includes(q) || l.slug.includes(q) || l.title.toLowerCase().includes(q));
+        if (!sp.length) return '';
+        const cards = sp.map(f => {
+          const idx = allVisible.length;
+          const src = `./skins/realistic/assets/${f}`;
+          const rawAnim = (DATA.anims && DATA.anims[f]) || null;
+          const isAtlas24 = !!(rawAnim && !Array.isArray(rawAnim) && rawAnim.atlas && rawAnim.frames);
+          const animLen = isAtlas24 ? rawAnim.frames.length : (Array.isArray(rawAnim) ? rawAnim.length : 0);
+          allVisible.push({ src, file: f, label: `${l.num}. ${l.title} — ${fmtName(f)}`, isRef: false });
+          return `
+            <div class="sp-card" data-idx="${idx}">
+              <div class="sp-stage ${checkerBg ? 'checker' : ''}">
+                <img loading="lazy" src="${src}" alt="${f}" />
+                ${animLen > 1 ? `<span class="anim-badge mono">${isAtlas24 ? `▶ 24fps · ${animLen}f` : `▶ ${animLen}f`}</span>` : ''}
+              </div>
+              <div class="sp-cap">
+                <div class="row" style="gap:4px;">
+                  <div class="sp-name" title="${f}">${fmtName(f)}</div>
+                  ${roleBadge(f)}
+                </div>
+                <div class="mono muted" style="font-size:10px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;">${f}</div>
+              </div>
+            </div>`;
+        }).join('');
+        return `
+          <section class="lvl-section" id="lvl-${l.slug}">
+            <div class="row">
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <h2>${l.num}. ${l.title}</h2>
+                <span class="pill ${l.castDone >= l.castTotal ? 'ok' : 'warn'}">${l.castDone}/${l.castTotal} (${l.castPct.toFixed(0)}%)</span>
+              </div>
+              <button class="btn view-ref" data-slug="${l.slug}" data-title="${l.num}. ${l.title}">View Level Style Ref ↗</button>
+            </div>
+            <div class="sprite-grid">${cards}</div>
+          </section>`;
+      }).filter(Boolean);
+
+      root.innerHTML = sections.length
+        ? `<div style="display:flex;flex-direction:column;gap:16px;">${sections.join('')}</div>`
+        : `<div class="card muted">No matching sprites yet.</div>`;
+
+      root.querySelectorAll('.sp-card').forEach(el => {
+        el.addEventListener('click', () => openLightbox(allVisible, Number(el.dataset.idx)));
+      });
+      root.querySelectorAll('.view-ref').forEach(btn => {
+        btn.addEventListener('click', () => openLightbox([{
+          src: `./gallery_refs/${btn.dataset.slug}_ref.jpg`,
+          label: `${btn.dataset.title} — Style Reference`,
+          isRef: true
+        }], 0));
+      });
+    }
+
+    document.querySelectorAll('#tabs button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        tab = btn.dataset.tab;
+        document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b === btn));
+        renderChips();
+        render();
+      });
+    });
+    document.getElementById('bgToggle').addEventListener('click', e => {
+      checkerBg = !checkerBg;
+      e.target.textContent = checkerBg ? 'Stage: Checkerboard' : 'Stage: Spotlight';
+      render();
+    });
+    document.getElementById('lbBg').addEventListener('click', () => {
+      checkerBg = !checkerBg;
+      document.getElementById('bgToggle').textContent = checkerBg ? 'Stage: Checkerboard' : 'Stage: Spotlight';
+      document.getElementById('lbStage').classList.toggle('checker', checkerBg);
+      render();
+    });
+    document.getElementById('searchBox').addEventListener('input', e => {
+      query = e.target.value;
+      render();
+    });
+
+    // Animation controls
+    document.getElementById('animPlayBtn').addEventListener('click', () => {
+      animPlaying = !animPlaying;
+      const btn = document.getElementById('animPlayBtn');
+      btn.textContent = animPlaying ? '⏸ Pause' : '▶ Play';
+      btn.classList.toggle('on', animPlaying);
+      if (animPlaying) startAnimTimer(); else stopAnim();
+    });
+    document.getElementById('animStepPrev').addEventListener('click', () => {
+      if (!animFrames.length) return;
+      animPlaying = false;
+      stopAnim();
+      document.getElementById('animPlayBtn').textContent = '▶ Play';
+      document.getElementById('animPlayBtn').classList.remove('on');
+      animCursor = (animCursor - 1 + animFrames.length) % animFrames.length;
+      renderAnimFrame();
+    });
+    document.getElementById('animStepNext').addEventListener('click', () => {
+      if (!animFrames.length) return;
+      animPlaying = false;
+      stopAnim();
+      document.getElementById('animPlayBtn').textContent = '▶ Play';
+      document.getElementById('animPlayBtn').classList.remove('on');
+      animCursor = (animCursor + 1) % animFrames.length;
+      renderAnimFrame();
+    });
+    document.querySelectorAll('#speedBtns button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        animSpeed = Number(btn.dataset.speed);
+        document.querySelectorAll('#speedBtns button').forEach(b => b.classList.toggle('on', b === btn));
+        if (animPlaying) startAnimTimer();
+      });
+    });
+
+    document.getElementById('lbPrev').addEventListener('click', () => { lbIndex = (lbIndex - 1 + lbItems.length) % lbItems.length; showLb(); });
+    document.getElementById('lbNext').addEventListener('click', () => { lbIndex = (lbIndex + 1) % lbItems.length; showLb(); });
+    document.getElementById('lbClose').addEventListener('click', closeLb);
+    document.getElementById('lightbox').addEventListener('click', e => { if (e.target.id === 'lightbox') closeLb(); });
+    window.addEventListener('keydown', e => {
+      if (!document.getElementById('lightbox').classList.contains('open')) return;
+      if (e.key === 'Escape') closeLb();
+      if (e.key === 'ArrowLeft') { lbIndex = (lbIndex - 1 + lbItems.length) % lbItems.length; showLb(); }
+      if (e.key === 'ArrowRight') { lbIndex = (lbIndex + 1) % lbItems.length; showLb(); }
+      if (e.key === ' ' && animFrames.length > 1) {
+        e.preventDefault();
+        document.getElementById('animPlayBtn').click();
+      }
+    });
+
+    async function init() {
+      const res = await fetch('./gallery.json?t=' + Date.now(), { cache: 'no-store' });
+      DATA = await res.json();
+      const totalSprites = DATA.levels.reduce((a, l) => a + (l.sprites ? l.sprites.length : 0), 0);
+      const animCount = DATA.anims ? Object.keys(DATA.anims).length : 0;
+      document.getElementById('subline').textContent =
+        `Updated ${DATA.updatedAt} · 38 Level Style Refs · ${totalSprites} Photorealistic 35mm Sprites · ${animCount} Animated Detail Loops`;
+      const hash = location.hash.replace('#', '').trim();
+      if (hash && DATA.levels.some(l => l.slug === hash && l.sprites && l.sprites.length)) {
+        selectedLevel = hash;
+      }
+      renderChips();
+      render();
+    }
+    init();
+  </script>
+</body>
+</html>

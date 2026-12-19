@@ -1,0 +1,44 @@
+{
+  "stem": "demon",
+  "level": "house",
+  "cols": 12,
+  "rows": 8,
+  "cell": 320,
+  "gutter": 3,
+  "totalFrames": 95,
+  "fps": 24,
+  "nativeKeyframes": {
+    "idle": 4,
+    "walk": 8,
+    "attack": 8,
+    "pain": 2,
+    "death": 6
+  },
+  "states": {
+    "idle": {
+      "start": 0,
+      "count": 16,
+      "fps": 12
+    },
+    "walk": {
+      "start": 16,
+      "count": 24,
+      "fps": 24
+    },
+    "attack": {
+      "start": 40,
+      "count": 29,
+      "fps": 24
+    },
+    "pain": {
+      "start": 69,
+      "count": 5,
+      "fps": 24
+    },
+    "death": {
+      "start": 74,
+      "count": 21,
+      "fps": 24
+    }
+  }
+}

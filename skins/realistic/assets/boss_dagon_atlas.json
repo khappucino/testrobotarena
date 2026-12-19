@@ -1,0 +1,56 @@
+{
+  "stem": "boss_dagon",
+  "level": "river",
+  "cols": 12,
+  "rows": 7,
+  "cell": 320,
+  "gutter": 3,
+  "totalFrames": 84,
+  "fps": 24,
+  "nativeKeyframes": {
+    "idle": 4,
+    "raiseL": 4,
+    "raiseR": 4,
+    "tail": 4,
+    "tongue": 4,
+    "clawL": 4,
+    "clawR": 4
+  },
+  "states": {
+    "idle": {
+      "start": 0,
+      "count": 12,
+      "fps": 12
+    },
+    "raiseL": {
+      "start": 12,
+      "count": 12,
+      "fps": 24
+    },
+    "raiseR": {
+      "start": 24,
+      "count": 12,
+      "fps": 24
+    },
+    "tail": {
+      "start": 36,
+      "count": 12,
+      "fps": 24
+    },
+    "tongue": {
+      "start": 48,
+      "count": 12,
+      "fps": 24
+    },
+    "clawL": {
+      "start": 60,
+      "count": 12,
+      "fps": 24
+    },
+    "clawR": {
+      "start": 72,
+      "count": 12,
+      "fps": 24
+    }
+  }
+}

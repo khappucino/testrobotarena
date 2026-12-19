@@ -1,0 +1,38 @@
+{
+  "stem": "boss_headless",
+  "level": "woods",
+  "cols": 12,
+  "rows": 6,
+  "cell": 320,
+  "gutter": 3,
+  "totalFrames": 61,
+  "fps": 24,
+  "nativeKeyframes": {
+    "idle": 4,
+    "throw": 4,
+    "tackle": 4,
+    "gesture": 4
+  },
+  "states": {
+    "idle": {
+      "start": 0,
+      "count": 16,
+      "fps": 12
+    },
+    "throw": {
+      "start": 16,
+      "count": 13,
+      "fps": 24
+    },
+    "tackle": {
+      "start": 29,
+      "count": 16,
+      "fps": 24
+    },
+    "gesture": {
+      "start": 45,
+      "count": 16,
+      "fps": 24
+    }
+  }
+}

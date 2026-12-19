@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RobotoArena — Live Campaign Upgrade Meter</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23131722'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%235b8cff' stroke-width='3.5'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --card: #131722;
+      --sub: #0f131c;
+      --border: #232a3b;
+      --fg: #eef2ff;
+      --muted: #8b95ad;
+      --primary: #5b8cff;
+      --success: #34d399;
+      --warning: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    .card.active { border-color: var(--primary); }
+    .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .muted { color: var(--muted); }
+    .xs { font-size: 12px; }
+    .label-up { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+    h1 { margin: 4px 0 0; font-size: 20px; font-weight: 700; }
+    h2 { margin: 0; font-size: 15px; font-weight: 600; }
+    .bar-bg { width: 100%; height: 14px; border-radius: 999px; background: var(--border); overflow: hidden; }
+    .bar-bg.sm { height: 8px; }
+    .bar-bg.xs-h { height: 6px; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width .45s ease; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+    .grid-lvl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+    @media (max-width: 820px) { .grid-lvl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 600px) { .grid3, .grid-lvl { grid-template-columns: 1fr; } body { padding: 12px; } }
+    .subcard { background: var(--sub); border: 1px solid var(--border); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .subcard.is-active { border-color: var(--primary); }
+    .pill { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 600; background: var(--card); border: 1px solid var(--border); }
+    .pill.ok { color: var(--success); }
+    .pill.dim { color: var(--muted); }
+    .btn {
+      cursor: pointer; border: 1px solid var(--border); background: var(--sub); color: var(--muted);
+      padding: 6px 11px; border-radius: 8px; font-family: inherit; font-size: 12px; font-weight: 600;
+      line-height: 1.25; display: inline-flex; align-items: center; justify-content: center;
+      text-decoration: none;
+    }
+    .btn.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn:hover:not(.on) { color: var(--fg); border-color: #3a4663; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--primary); display: inline-block; animation: pulse 1.6s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .4; transform: scale(.85); } }
+    .trunc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    a.link { color: var(--primary); text-decoration: none; font-weight: 600; }
+    a.link:hover { text-decoration: underline; }
+    .pill.purple { color: #d8b4fe; border-color: rgba(192,132,252,.45); background: rgba(192,132,252,.12); }
+    .pill.blue { color: #93c5fd; border-color: rgba(91,140,255,.45); background: rgba(91,140,255,.12); }
+    .pill.warn { color: var(--warning); border-color: rgba(251,191,36,.4); background: rgba(251,191,36,.10); }
+    .grid-gauntlet { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+    @media (max-width: 820px) { .grid-gauntlet { grid-template-columns: 1fr; } }
+    .g-card {
+      background: var(--sub); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .g-stage {
+      position: relative; width: 100%; aspect-ratio: 16 / 10; background: #07090d;
+      display: flex; align-items: center; justify-content: center; cursor: zoom-in; overflow: hidden;
+    }
+    .g-stage img { width: 100%; height: 100%; object-fit: contain; display: block; transition: transform .18s ease; }
+    .g-stage:hover img { transform: scale(1.015); }
+    .g-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--border); flex: 1; }
+    .g-shots { display: flex; gap: 5px; flex-wrap: wrap; }
+    .g-chip {
+      cursor: pointer; border: 1px solid var(--border); background: var(--card); color: var(--muted);
+      padding: 3px 8px; border-radius: 6px; font-family: inherit; font-size: 11px; font-weight: 600;
+      line-height: 1.25;
+    }
+    .g-chip.on { background: rgba(91,140,255,.18); color: #bfdbfe; border-color: rgba(91,140,255,.55); }
+    .g-chip:hover:not(.on) { color: var(--fg); border-color: #3a4663; }
+    .g-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: auto; padding-top: 4px; }
+    .lb {
+      position: fixed; inset: 0; background: rgba(5, 7, 12, .95); z-index: 999;
+      display: none; flex-direction: column; align-items: center; justify-content: flex-start;
+      padding: max(18px, 3vh) 16px 24px; gap: 10px; overflow-y: auto;
+    }
+    .lb.open { display: flex; }
+    .lb-head { width: min(1160px, 96vw); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .lb-img-wrap {
+      width: min(1160px, 96vw); max-height: 76vh; background: #07090d; border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center;
+    }
+    .lb-img-wrap img { max-width: 100%; max-height: 76vh; object-fit: contain; display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="row" style="align-items:flex-start;">
+        <div>
+          <div class="label-up">RobotoArena · Live Campaign Upgrade Meter</div>
+          <h1>38-Level Photorealistic Overhaul</h1>
+          <div id="statusLine" class="xs muted" style="margin-top:4px;">Loading live progress…</div>
+        </div>
+        <div class="row" style="gap:14px;">
+          <div style="text-align:right;">
+            <div class="xs muted">Auto-refresh: <span id="countdown" class="mono">30s</span></div>
+            <div style="margin-top:6px;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;">
+              <button id="refreshBtn" class="btn">Refresh Now</button>
+              <a href="./gallery.html" class="btn" style="text-decoration:none;display:inline-flex;align-items:center;">Gallery ↗</a>
+              <a href="./evolution.html" class="btn" style="text-decoration:none;display:inline-flex;align-items:center;">Evolution ↗</a>
+              <a href="./previews/" class="btn" style="text-decoration:none;display:inline-flex;align-items:center;">Previews ↗</a>
+              <a href="./" class="btn" style="text-decoration:none;display:inline-flex;align-items:center;">Play Game ↗</a>
+            </div>
+          </div>
+          <svg width="78" height="78" viewBox="0 0 80 80" style="flex-shrink:0;">
+            <circle cx="40" cy="40" r="33" fill="none" stroke="var(--border)" stroke-width="7" />
+            <circle id="ringArc" cx="40" cy="40" r="33" fill="none" stroke="var(--primary)" stroke-width="7"
+                    stroke-linecap="round" stroke-dasharray="207.35" stroke-dashoffset="207.35"
+                    transform="rotate(-90 40 40)" />
+            <text id="ringText" x="40" y="45" text-anchor="middle" fill="var(--fg)"
+                  font-size="15" font-weight="700" font-family="ui-monospace, monospace">0%</text>
+          </svg>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;">
+        <div class="row xs" style="margin-bottom:6px;">
+          <strong>Overall Campaign Completion</strong>
+          <span id="overallPctLabel" class="mono" style="font-weight:700;">—</span>
+        </div>
+        <div class="bar-bg">
+          <div id="overallBar" class="bar-fill" style="width:0%;background:var(--primary);"></div>
+        </div>
+        <div class="xs muted" style="margin-top:6px;">
+          Weighted: 30% Authored 3D PBR Worlds · 10% Option A Style Refs · 30% 35mm Cast Anchors · 30% Full 14-Frame Animation Sheets
+        </div>
+      </div>
+
+      <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr));">
+        <div class="subcard">
+          <div class="row xs"><span class="muted">3D PBR Worlds + Fixes</span><span id="worldsPct" class="mono" style="color:var(--success);font-weight:700;">—</span></div>
+          <div class="bar-bg sm"><div id="worldsBar" class="bar-fill" style="width:0%;background:var(--success);"></div></div>
+          <div id="worldsDetail" class="xs muted mono">—</div>
+        </div>
+        <div class="subcard">
+          <div class="row xs"><span class="muted">Option A Style Refs</span><span id="refsPct" class="mono" style="color:var(--primary);font-weight:700;">—</span></div>
+          <div class="bar-bg sm"><div id="refsBar" class="bar-fill" style="width:0%;background:var(--primary);"></div></div>
+          <div id="refsDetail" class="xs muted mono">—</div>
+        </div>
+        <div class="subcard">
+          <div class="row xs"><span class="muted">35mm Cast Anchors</span><span id="castsPct" class="mono" style="color:var(--warning);font-weight:700;">—</span></div>
+          <div class="bar-bg sm"><div id="castsBar" class="bar-fill" style="width:0%;background:var(--warning);"></div></div>
+          <div id="castsDetail" class="xs muted mono">—</div>
+        </div>
+        <div class="subcard">
+          <div class="row xs"><span class="muted">Full 14-Frame Anim Sheets</span><span id="animsPct" class="mono" style="color:#c084fc;font-weight:700;">—</span></div>
+          <div class="bar-bg sm"><div id="animsBar" class="bar-fill" style="width:0%;background:#c084fc;"></div></div>
+          <div id="animsDetail" class="xs muted mono">—</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card active">
+      <div class="row">
+        <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+          <span class="dot"></span>
+          <span class="xs" style="color:var(--primary);font-weight:700;text-transform:uppercase;letter-spacing:.06em;">Active Level</span>
+          <strong id="activeTitle" class="trunc">—</strong>
+        </div>
+        <span id="activeCount" class="xs mono" style="font-weight:700;">—</span>
+      </div>
+      <div class="bar-bg sm" style="margin-top:10px;">
+        <div id="activeBar" class="bar-fill" style="width:0%;background:var(--primary);"></div>
+      </div>
+      <div id="activeNote" class="xs muted" style="margin-top:8px;">—</div>
+    </div>
+
+    <div class="card" id="gauntletsCard">
+      <div class="row" style="padding-bottom:12px;border-bottom:1px solid var(--border);">
+        <div>
+          <h2>Visual Gauntlet Progressions</h2>
+          <div id="gauntletSubline" class="xs muted" style="margin-top:2px;">Loading gauntlet progressions…</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;" id="gauntletFilters">
+          <button data-gfilter="gauntlets" class="btn on">Gauntlets</button>
+          <button data-gfilter="checkpoints" class="btn">Art Checkpoints</button>
+          <button data-gfilter="all" class="btn">All Previews</button>
+          <a href="./previews/" class="btn" style="text-decoration:none;display:inline-flex;align-items:center;">All Downloads ↗</a>
+        </div>
+      </div>
+      <div id="gauntletGrid" class="grid-gauntlet"></div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="padding-bottom:12px;border-bottom:1px solid var(--border);">
+        <h2>All 38 Campaign Levels</h2>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;" id="filters">
+          <button data-filter="all" class="btn on">All (38)</button>
+          <button data-filter="animdone" class="btn">14f Animated</button>
+          <button data-filter="done" class="btn">Cast Anchors Done</button>
+          <button data-filter="active" class="btn">In Progress</button>
+          <button data-filter="queued" class="btn">Queued</button>
+        </div>
+      </div>
+      <div id="levelGrid" class="grid-lvl"></div>
+    </div>
+  </div>
+
+  <!-- Gauntlet Sheet Fullscreen Lightbox -->
+  <div id="gauntletLb" class="lb">
+    <div class="lb-head">
+      <div>
+        <strong id="lbTitle" style="font-size:16px;">—</strong>
+        <div id="lbMeta" class="xs muted" style="margin-top:2px;">—</div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button id="lbPrev" class="btn">← Prev</button>
+        <button id="lbNext" class="btn">Next →</button>
+        <a id="lbDownload" class="btn on" href="#" download style="text-decoration:none;">Download JPG</a>
+        <a id="lbOpenRaw" class="btn" href="#" target="_blank" rel="noopener" style="text-decoration:none;">Open Full ↗</a>
+        <button id="lbClose" class="btn">Close ✕</button>
+      </div>
+    </div>
+    <div class="lb-img-wrap">
+      <img id="lbImg" src="" alt="" />
+    </div>
+    <div id="lbShotBar" class="g-shots" style="justify-content:center;"></div>
+  </div>
+
+  <script>
+    let DATA = null;
+    let GAUNTLETS = null;
+    let currentFilter = 'all';
+    let gauntletFilter = 'gauntlets';
+    let cardShotIdx = {};
+    let lbList = [];
+    let lbItemIdx = 0;
+    let lbShotIdx = 0;
+    let secs = 30;
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function render() {
+      if (!DATA) return;
+      const circ = 2 * Math.PI * 33;
+      document.getElementById('ringArc').style.strokeDashoffset = circ * (1 - DATA.overallPct / 100);
+      document.getElementById('ringText').textContent = DATA.overallPct.toFixed(1) + '%';
+      document.getElementById('overallPctLabel').textContent = DATA.overallPct.toFixed(1) + '%';
+      document.getElementById('overallBar').style.width = DATA.overallPct + '%';
+      const animSum = DATA.animsSummary || { framesDone: 0, framesTotal: 1, pct: 0, levelsDone: 0, levelsTotal: 38 };
+      document.getElementById('statusLine').textContent =
+        `Last updated ${DATA.updatedAt} · ${animSum.levelsDone}/38 full 14f anims · ${DATA.casts.levelsDone}/38 cast anchors · 38/38 3D PBR worlds`;
+
+      document.getElementById('worldsPct').textContent = DATA.worlds.pct.toFixed(1) + '%';
+      document.getElementById('worldsBar').style.width = DATA.worlds.pct + '%';
+      document.getElementById('worldsDetail').textContent = `${DATA.worlds.done} / ${DATA.worlds.total} levels deployed green`;
+
+      document.getElementById('refsPct').textContent = DATA.refsOptA.pct.toFixed(1) + '%';
+      document.getElementById('refsBar').style.width = DATA.refsOptA.pct + '%';
+      document.getElementById('refsDetail').textContent = `${DATA.refsOptA.done} / ${DATA.refsOptA.total} refs upgraded to Option A`;
+
+      document.getElementById('castsPct').textContent = DATA.casts.pct.toFixed(1) + '%';
+      document.getElementById('castsBar').style.width = DATA.casts.pct + '%';
+      document.getElementById('castsDetail').textContent = `${DATA.casts.spritesDone} / ${DATA.casts.spritesTotal} anchors (${DATA.casts.levelsDone}/38 levels)`;
+
+      document.getElementById('animsPct').textContent = animSum.pct.toFixed(1) + '%';
+      document.getElementById('animsBar').style.width = animSum.pct + '%';
+      document.getElementById('animsDetail').textContent = `${animSum.framesDone.toLocaleString()} / ${animSum.framesTotal.toLocaleString()} frames (${animSum.levelsDone}/38 full 14f)`;
+
+      const active = DATA.levels.find(l => l.slug === DATA.activeLevel) || DATA.levels[0];
+      document.getElementById('activeTitle').textContent = `#${active.num} ${active.title} (${active.slug})`;
+      const showAnim = active.castDone >= active.castTotal && active.animTotal > 0;
+      const actDone = showAnim ? active.animDone : active.castDone;
+      const actTot = showAnim ? active.animTotal : active.castTotal;
+      const actPct = showAnim ? active.animPct : active.castPct;
+      document.getElementById('activeCount').textContent = `${actDone} / ${actTot} ${showAnim ? 'anim frames' : 'anchors'} (${actPct.toFixed(1)}%)`;
+      document.getElementById('activeBar').style.width = actPct + '%';
+      document.getElementById('activeNote').textContent = DATA.activeNote || '';
+
+      renderLevels();
+    }
+
+    function getFilteredGauntlets() {
+      if (!GAUNTLETS) return [];
+      const gs = GAUNTLETS.gauntlets || [];
+      const cs = GAUNTLETS.checkpoints || [];
+      if (gauntletFilter === 'gauntlets') return gs;
+      if (gauntletFilter === 'checkpoints') return cs;
+      return [...gs, ...cs];
+    }
+
+    function renderGauntlets() {
+      if (!GAUNTLETS) return;
+      const gs = GAUNTLETS.gauntlets || [];
+      const cs = GAUNTLETS.checkpoints || [];
+      document.getElementById('gauntletSubline').textContent =
+        `${gs.length} multi-round visual gauntlets · ${cs.length} level art checkpoint packs · Click any sheet to zoom or download`;
+      const fBtns = document.querySelectorAll('#gauntletFilters button[data-gfilter]');
+      fBtns.forEach(b => {
+        const k = b.dataset.gfilter;
+        b.classList.toggle('on', k === gauntletFilter);
+        if (k === 'gauntlets') b.textContent = `Gauntlets (${gs.length})`;
+        else if (k === 'checkpoints') b.textContent = `Art Checkpoints (${cs.length})`;
+        else b.textContent = `All (${gs.length + cs.length})`;
+      });
+
+      const list = getFilteredGauntlets();
+      const grid = document.getElementById('gauntletGrid');
+      if (!list.length) {
+        grid.innerHTML = '<div class="xs muted">No previews in this category yet.</div>';
+        return;
+      }
+
+      grid.innerHTML = list.map((g, idx) => {
+        const shots = (g.shots && g.shots.length) ? g.shots : [{ label: 'Preview', src: g.sheet, kb: g.sheetKb || 0 }];
+        const sIdx = Math.min(cardShotIdx[g.id] || 0, shots.length - 1);
+        const cur = shots[sIdx];
+        const fname = cur.src.split('/').pop();
+        const statusCls = g.status === 'Converged' ? 'ok' : (g.status === 'Live' ? 'purple' : 'blue');
+        return `<div class="g-card" data-gidx="${idx}">
+          <div class="g-stage" data-open="${idx}">
+            <img loading="lazy" src="./${esc(cur.src)}" alt="${esc(g.title)} — ${esc(cur.label)}" />
+          </div>
+          <div class="g-body">
+            <div class="row xs" style="gap:6px;">
+              <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+                ${g.stage ? `<span class="pill blue">Stage ${g.stage}</span>` : ''}
+                <span class="pill ${statusCls}">${esc(g.status || 'Live')}</span>
+                <span class="pill dim">${esc(g.rounds || '')}</span>
+                ${g.commit ? `<span class="pill dim mono">${esc(g.commit)}</span>` : ''}
+              </div>
+              <span class="xs muted">${esc(g.levelTitle || g.level)}</span>
+            </div>
+            <strong style="font-size:14px;">${esc(g.title)}</strong>
+            <div class="xs muted">${esc(g.summary || '')}</div>
+            ${g.metrics ? `<div class="xs mono" style="color:#93c5fd;">${esc(g.metrics)}</div>` : ''}
+            ${shots.length > 1 ? `<div class="g-shots">${shots.map((s, si) =>
+              `<button class="g-chip ${si === sIdx ? 'on' : ''}" data-gid="${esc(g.id)}" data-sidx="${si}">${esc(s.label)}</button>`
+            ).join('')}</div>` : ''}
+            <div class="g-actions">
+              <button class="btn" data-open="${idx}">Expand ⤢</button>
+              <a class="btn on" href="./${esc(cur.src)}" download="${esc(fname)}" style="text-decoration:none;">Download JPG${cur.kb ? ` (${cur.kb}KB)` : ''}</a>
+              ${g.issueUrl ? `<a class="btn" href="${esc(g.issueUrl)}" target="_blank" rel="noopener" style="text-decoration:none;">GitHub Notes ↗</a>` : ''}
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+
+      grid.querySelectorAll('button.g-chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          cardShotIdx[btn.dataset.gid] = Number(btn.dataset.sidx);
+          renderGauntlets();
+        });
+      });
+      grid.querySelectorAll('[data-open]').forEach(el => {
+        el.addEventListener('click', () => {
+          const i = Number(el.dataset.open);
+          const item = list[i];
+          openGauntletLb(list, i, cardShotIdx[item.id] || 0);
+        });
+      });
+    }
+
+    function openGauntletLb(list, itemIdx, shotIdx) {
+      lbList = list;
+      lbItemIdx = itemIdx;
+      lbShotIdx = shotIdx || 0;
+      document.getElementById('gauntletLb').classList.add('open');
+      renderGauntletLb();
+    }
+
+    function renderGauntletLb() {
+      const item = lbList[lbItemIdx];
+      if (!item) return;
+      const shots = (item.shots && item.shots.length) ? item.shots : [{ label: 'Preview', src: item.sheet, kb: item.sheetKb || 0 }];
+      if (lbShotIdx >= shots.length) lbShotIdx = 0;
+      const cur = shots[lbShotIdx];
+      const fname = cur.src.split('/').pop();
+      document.getElementById('lbTitle').textContent = `${item.title} — ${cur.label}`;
+      document.getElementById('lbMeta').textContent = `${item.levelTitle || item.level} · ${item.rounds || ''}${item.commit ? ' · ' + item.commit : ''}${cur.kb ? ' · ' + cur.kb + ' KB' : ''}`;
+      document.getElementById('lbImg').src = './' + cur.src;
+      document.getElementById('lbImg').alt = item.title;
+      const dl = document.getElementById('lbDownload');
+      dl.href = './' + cur.src;
+      dl.setAttribute('download', fname);
+      document.getElementById('lbOpenRaw').href = './' + cur.src;
+      document.getElementById('lbPrev').style.display = lbList.length > 1 ? '' : 'none';
+      document.getElementById('lbNext').style.display = lbList.length > 1 ? '' : 'none';
+
+      const bar = document.getElementById('lbShotBar');
+      bar.innerHTML = shots.length > 1
+        ? shots.map((s, si) => `<button class="g-chip ${si === lbShotIdx ? 'on' : ''}" data-lbsi="${si}">${esc(s.label)}</button>`).join('')
+        : '';
+      bar.querySelectorAll('button[data-lbsi]').forEach(b => {
+        b.onclick = () => { lbShotIdx = Number(b.dataset.lbsi); renderGauntletLb(); };
+      });
+    }
+
+    function closeGauntletLb() {
+      document.getElementById('gauntletLb').classList.remove('open');
+    }
+
+    function renderLevels() {
+      const grid = document.getElementById('levelGrid');
+      const items = DATA.levels.filter(l => {
+        if (currentFilter === 'animdone') return l.animTotal > 0 && l.animDone >= l.animTotal;
+        if (currentFilter === 'done') return l.castDone >= l.castTotal;
+        if (currentFilter === 'active') return l.slug === DATA.activeLevel || (l.castDone > 0 && l.animDone < l.animTotal);
+        if (currentFilter === 'queued') return l.castDone === 0;
+        return true;
+      });
+      grid.innerHTML = items.map(l => {
+        const animComplete = l.animTotal > 0 && l.animDone >= l.animTotal;
+        const castDone = l.castDone >= l.castTotal;
+        const isActive = l.slug === DATA.activeLevel;
+        const pct = castDone ? l.animPct : l.castPct;
+        const pctColor = animComplete ? 'var(--success)' : (isActive ? 'var(--primary)' : (castDone ? '#c084fc' : 'var(--muted)'));
+        const barColor = animComplete ? 'var(--success)' : (isActive ? 'var(--primary)' : (castDone ? '#c084fc' : 'var(--muted)'));
+        return `
+          <div class="subcard ${isActive ? 'is-active' : ''}">
+            <div class="row xs">
+              <strong class="trunc" style="max-width:78%;">${l.num}. ${l.title}</strong>
+              <span class="mono" style="color:${pctColor};font-weight:700;">${pct.toFixed(0)}%</span>
+            </div>
+            <div class="bar-bg xs-h"><div class="bar-fill" style="width:${pct}%;background:${barColor};"></div></div>
+            <div class="row xs muted">
+              <div style="display:flex;gap:5px;">
+                <span class="pill ok">3D</span>
+                <span class="pill ${l.refOptA ? 'ok' : 'dim'}">${l.refOptA ? 'Ref A' : 'Ref v1'}</span>
+                <span class="pill ${animComplete ? 'ok' : 'dim'}">${animComplete ? '14f ✓' : `${l.animDone}/${l.animTotal}f`}</span>
+              </div>
+              <span class="mono">${l.castDone}/${l.castTotal}</span>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    async function loadData() {
+      const bust = '?t=' + Date.now();
+      try {
+        const [pRes, gRes] = await Promise.all([
+          fetch('./progress.json' + bust, { cache: 'no-store' }),
+          fetch('./gauntlets.json' + bust, { cache: 'no-store' }).catch(() => null),
+        ]);
+        if (!pRes.ok) throw new Error('HTTP ' + pRes.status);
+        DATA = await pRes.json();
+        render();
+        if (gRes && gRes.ok) {
+          GAUNTLETS = await gRes.json();
+          renderGauntlets();
+        }
+        secs = 30;
+      } catch (e) {
+        document.getElementById('statusLine').textContent = 'Retrying live progress fetch… (' + e.message + ')';
+      }
+    }
+
+    document.querySelectorAll('#filters button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll('#filters button').forEach(b => b.classList.toggle('on', b === btn));
+        if (DATA) renderLevels();
+      });
+    });
+    document.querySelectorAll('#gauntletFilters button[data-gfilter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        gauntletFilter = btn.dataset.gfilter;
+        renderGauntlets();
+      });
+    });
+    document.getElementById('lbClose').addEventListener('click', closeGauntletLb);
+    document.getElementById('lbPrev').addEventListener('click', () => {
+      lbItemIdx = (lbItemIdx - 1 + lbList.length) % lbList.length;
+      lbShotIdx = 0;
+      renderGauntletLb();
+    });
+    document.getElementById('lbNext').addEventListener('click', () => {
+      lbItemIdx = (lbItemIdx + 1) % lbList.length;
+      lbShotIdx = 0;
+      renderGauntletLb();
+    });
+    document.getElementById('gauntletLb').addEventListener('click', (e) => {
+      if (e.target.id === 'gauntletLb') closeGauntletLb();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (!document.getElementById('gauntletLb').classList.contains('open')) return;
+      if (e.key === 'Escape') closeGauntletLb();
+      else if (e.key === 'ArrowLeft' && lbList.length > 1) document.getElementById('lbPrev').click();
+      else if (e.key === 'ArrowRight' && lbList.length > 1) document.getElementById('lbNext').click();
+    });
+    document.getElementById('refreshBtn').addEventListener('click', loadData);
+    setInterval(() => {
+      secs -= 1;
+      if (secs <= 0) { loadData(); secs = 30; }
+      document.getElementById('countdown').textContent = secs + 's';
+    }, 1000);
+    loadData();
+  </script>
+</body>
+</html>

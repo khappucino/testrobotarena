@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RobotoArena — Evolution Gallery (Then vs. Now)</title>
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --card: #131722;
+      --sub: #0f131c;
+      --border: #232a3b;
+      --fg: #eef2ff;
+      --muted: #8b95ad;
+      --primary: #5b8cff;
+      --success: #34d399;
+      --warning: #fbbf24;
+      --purple: #c084fc;
+      --rose: #fb7185;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; }
+    .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .muted { color: var(--muted); }
+    .xs { font-size: 12px; }
+    .xxs { font-size: 11px; }
+    .label-up { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+    h1 { margin: 4px 0 0; font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
+    h2 { margin: 0; font-size: 16px; font-weight: 700; }
+    h3 { margin: 0; font-size: 14px; font-weight: 700; }
+
+    .btn {
+      cursor: pointer; border: 1px solid var(--border); background: var(--sub); color: var(--muted);
+      padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px; transition: border-color .15s, color .15s, background .15s;
+    }
+    .btn.on { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn.on-purple { background: rgba(192,132,252,.18); color: #e9d5ff; border-color: rgba(192,132,252,.55); }
+    .btn.on-ok { background: rgba(52,211,153,.16); color: #a7f3d0; border-color: rgba(52,211,153,.5); }
+    .btn:hover:not(.on) { color: var(--fg); border-color: #3a4663; }
+
+    input.search {
+      background: var(--sub); color: var(--fg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 11px; font-size: 12px; width: 220px; max-width: 100%;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 6px;
+      font-size: 11px; font-weight: 600; background: var(--sub); border: 1px solid var(--border); color: var(--muted);
+    }
+    .pill.era1 { color: #fcd34d; border-color: rgba(251,191,36,.35); background: rgba(251,191,36,.09); }
+    .pill.era2 { color: #93c5fd; border-color: rgba(91,140,255,.35); background: rgba(91,140,255,.10); }
+    .pill.era3 { color: #6ee7b7; border-color: rgba(52,211,153,.4); background: rgba(52,211,153,.11); }
+    .pill.anim { color: #d8b4fe; border-color: rgba(192,132,252,.45); background: rgba(192,132,252,.13); }
+    .pill.warn { color: var(--warning); }
+    .pill.ok { color: var(--success); }
+
+    /* Era legend strip */
+    .era-strip {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px;
+    }
+    .era-box {
+      background: var(--sub); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+      display: flex; flex-direction: column; gap: 3px;
+    }
+    .era-box.e1 { border-left: 3px solid var(--warning); }
+    .era-box.e2 { border-left: 3px solid var(--primary); }
+    .era-box.e3 { border-left: 3px solid var(--success); }
+    @media (max-width: 720px) { .era-strip { grid-template-columns: 1fr; } body { padding: 12px; } }
+
+    /* Section wrapper */
+    .section { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+
+    /* Interactive Before/After Wipe Slider */
+    .lvl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 880px) { .lvl-grid { grid-template-columns: 1fr; } }
+    .cmp-card {
+      background: var(--sub); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .cmp-card.featured { border-color: rgba(91,140,255,.45); }
+    .cmp-stage {
+      position: relative; width: 100%; aspect-ratio: 16 / 9; background: #07090d; overflow: hidden;
+      user-select: none; -webkit-user-select: none; touch-action: pan-y; cursor: ew-resize;
+    }
+    .cmp-stage img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none;
+    }
+    .cmp-before-clip {
+      position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+      clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0);
+    }
+    .cmp-divider {
+      position: absolute; top: 0; bottom: 0; left: var(--pos, 50%); width: 2px;
+      background: rgba(255,255,255,.92); box-shadow: 0 0 10px rgba(0,0,0,.85); pointer-events: none;
+      transform: translateX(-1px);
+    }
+    .cmp-knob {
+      position: absolute; top: 50%; left: var(--pos, 50%); transform: translate(-50%, -50%);
+      width: 34px; height: 34px; border-radius: 50%; background: rgba(15,19,28,.9);
+      border: 2px solid #fff; color: #fff; font-size: 12px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 12px rgba(0,0,0,.75);
+      pointer-events: none;
+    }
+    .cmp-tag {
+      position: absolute; top: 10px; z-index: 3; padding: 3px 8px; border-radius: 6px;
+      font-size: 11px; font-weight: 700; background: rgba(11,13,18,.84); border: 1px solid rgba(255,255,255,.16);
+      backdrop-filter: blur(4px); pointer-events: none;
+    }
+    .cmp-tag.left { left: 10px; color: #fcd34d; }
+    .cmp-tag.right { right: 10px; color: #6ee7b7; }
+    .cmp-side { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--border); }
+    .cmp-side-pane { position: relative; aspect-ratio: 16 / 9; background: #07090d; overflow: hidden; }
+    .cmp-side-pane img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cmp-meta { padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--border); }
+
+    /* Monster 3-Era Cards */
+    .mon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 12px; }
+    @media (max-width: 600px) { .mon-grid { grid-template-columns: 1fr; } }
+    .mon-card {
+      background: var(--sub); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+      cursor: pointer; transition: border-color .15s, transform .15s; display: flex; flex-direction: column;
+    }
+    .mon-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .mon-strip { display: grid; gap: 1px; background: var(--border); }
+    .mon-strip.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .mon-strip.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mon-slot {
+      position: relative; height: 128px; padding: 8px 6px 24px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 40% 35%, #22293a 0%, #0b0e16 78%);
+    }
+    .mon-slot.checker, .lb-cell-stage.checker, .lb-wipe-stage.checker {
+      background-image: linear-gradient(45deg, #1b2030 25%, transparent 25%),
+        linear-gradient(-45deg, #1b2030 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1b2030 75%),
+        linear-gradient(-45deg, transparent 75%, #1b2030 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+      background-color: #111520;
+    }
+    .mon-slot img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+    .mon-slot.pixel img { image-rendering: pixelated; }
+    .slot-lbl {
+      position: absolute; left: 4px; right: 4px; bottom: 4px; text-align: center;
+      font-size: 9px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+      padding: 2px 4px; border-radius: 4px; background: rgba(11,13,18,.84);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .slot-lbl.e1 { color: #fcd34d; }
+    .slot-lbl.e2 { color: #93c5fd; }
+    .slot-lbl.e3 { color: #6ee7b7; }
+    .anim-badge {
+      position: absolute; top: 5px; right: 5px; font-size: 9px; font-weight: 700;
+      padding: 2px 5px; border-radius: 5px; background: rgba(15,19,28,.9);
+      border: 1px solid rgba(192,132,252,.6); color: #e9d5ff;
+    }
+    .mon-cap { padding: 9px 11px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 4px; }
+
+    /* Lightbox */
+    .lb {
+      position: fixed; inset: 0; background: rgba(5,7,12,.95); z-index: 999;
+      display: none; flex-direction: column; align-items: center; justify-content: flex-start;
+      padding: max(18px, 3.5vh) 16px 24px; gap: 12px; overflow-y: auto;
+    }
+    .lb.open { display: flex; }
+    .lb-head { width: min(1060px, 96vw); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .lb-timeline {
+      width: min(1060px, 96vw); display: grid; gap: 12px;
+    }
+    .lb-timeline.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .lb-timeline.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 780px) { .lb-timeline.cols-3, .lb-timeline.cols-2 { grid-template-columns: 1fr; } }
+    .lb-cell {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .lb-cell.e3 { border-color: rgba(52,211,153,.45); }
+    .lb-cell-stage {
+      flex: 1; aspect-ratio: 1 / 1; min-height: 0; overflow: hidden;
+      background: radial-gradient(circle at 40% 35%, #232a3b 0%, #090b12 78%); position: relative;
+    }
+    .lb-cell-stage img, .lb-cell-stage canvas {
+      position: absolute; inset: 14px; width: calc(100% - 28px); height: calc(100% - 28px);
+      object-fit: contain; display: block;
+    }
+    .lb-cell-stage.pixel img { image-rendering: pixelated; }
+    .lb-cell-meta { padding: 10px 12px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+    .lb-wipe-wrap { width: min(960px, 94vw); display: flex; flex-direction: column; gap: 10px; align-items: center; }
+    .lb-wipe-stage {
+      position: relative; width: min(540px, 90vw); aspect-ratio: 1 / 1;
+      border-radius: 12px; border: 1px solid var(--border); overflow: hidden;
+      background: radial-gradient(circle at 40% 35%, #232a3b 0%, #090b12 78%);
+      user-select: none; -webkit-user-select: none; touch-action: pan-y; cursor: ew-resize;
+    }
+    .lb-wipe-stage.wide { width: min(960px, 94vw); aspect-ratio: 16 / 9; background: #07090d; }
+    .lb-wipe-stage img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 14px; display: block; pointer-events: none;
+    }
+    .lb-wipe-stage.wide img { object-fit: cover; padding: 0; }
+    .lb-wipe-stage img.pixel { image-rendering: pixelated; }
+    .lb-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: center; }
+    .lb-anim-panel {
+      width: min(1060px, 96vw); background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .range-slider { width: min(440px, 86vw); accent-color: var(--primary); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="row" style="align-items:flex-start;">
+        <div>
+          <div class="label-up">RobotoArena · Visual Evolution Archive</div>
+          <h1>Evolution Gallery — Oldest vs. Now</h1>
+          <div id="subline" class="xs muted" style="margin-top:4px;">Loading evolution timeline…</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a href="./progress.html" class="btn">← Progress Meter</a>
+          <a href="./gallery.html" class="btn">35mm Gallery ↗</a>
+          <a href="./compendium/realistic.html" class="btn">Old 3D Models ↗</a>
+          <a href="./" class="btn">Play Game ↗</a>
+        </div>
+      </div>
+
+      <div class="era-strip">
+        <div class="era-box e1">
+          <div class="xs" style="font-weight:700;color:#fcd34d;">Era 1 · Original Classic</div>
+          <div class="xxs muted">Original low-res 2D arcade sprites (<span class="mono">assets/</span>) &amp; early builds</div>
+        </div>
+        <div class="era-box e2">
+          <div class="xs" style="font-weight:700;color:#93c5fd;">Era 2 · Procedural 3D (v1.105)</div>
+          <div class="xxs muted">Early beveled-box &amp; organic 3D models + pre-PBR level shots</div>
+        </div>
+        <div class="era-box e3">
+          <div class="xs" style="font-weight:700;color:#6ee7b7;">Era 3 · Now (35mm + 24fps PBR)</div>
+          <div class="xxs muted">Photorealistic 35mm creatures, 95f 24fps atlases &amp; authored 3D PBR worlds</div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;" id="tabs">
+          <button data-tab="levels" class="btn on">Levels: Then vs. Now</button>
+          <button data-tab="monsters" class="btn">Monsters: 3-Era Evolution</button>
+          <button data-tab="props" class="btn">Artifacts &amp; Props</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;" id="rightControls">
+          <button id="viewModeBtn" class="btn">View: Wipe Slider</button>
+          <button id="bgToggle" class="btn" style="display:none;">Stage: Spotlight</button>
+          <input id="searchBox" class="search" type="search" placeholder="Filter level or monster…" />
+        </div>
+      </div>
+
+      <div id="filterBar" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;"></div>
+    </div>
+
+    <div id="content"></div>
+  </div>
+
+  <!-- Evolution Detail & Animation Lightbox -->
+  <div id="lightbox" class="lb">
+    <div class="lb-head">
+      <div>
+        <h2 id="lbName">—</h2>
+        <div id="lbSubtitle" class="xs muted" style="margin-top:2px;">—</div>
+      </div>
+      <div class="lb-bar">
+        <button id="lbModeTimeline" class="btn on">3-Era Timeline</button>
+        <button id="lbModeWipe" class="btn">Wipe Slider</button>
+        <button id="lbWipeSrc" class="btn" style="display:none;">Compare: Era 1 ↔ Now</button>
+        <button id="lbBg" class="btn">Checker</button>
+        <button id="lbPrev" class="btn">← Prev</button>
+        <button id="lbNext" class="btn">Next →</button>
+        <button id="lbClose" class="btn">Close ✕</button>
+      </div>
+    </div>
+
+    <div id="lbBody" style="width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;"></div>
+  </div>
+
+  <script>
+    let DATA = null;
+    let tab = 'levels';
+    let levelViewMode = 'slider'; // 'slider' | 'side'
+    let selectedLevel = 'all';
+    let selectedRole = 'all';
+    let only3Era = false;
+    let onlyAnim = false;
+    let checkerBg = false;
+    let query = '';
+
+    // Lightbox state
+    let lbKind = null; // 'level' | 'monster' | 'prop'
+    let lbItems = [];
+    let lbIndex = 0;
+    let lbMode = 'timeline'; // 'timeline' | 'wipe'
+    let lbWipeFrom = 'era1'; // 'era1' | 'era2'
+    let lbWipePos = 50;
+
+    // 24fps atlas animation playback inside Monster/Prop lightbox
+    let animAtlas = null;
+    let animFrames = [];
+    let animAllFrames = [];
+    let animStateFilter = 'all';
+    let animCursor = 0;
+    let animPlaying = true;
+    let animSpeed = 1;
+    let animTimer = null;
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function stopAnim() {
+      if (animTimer) { clearTimeout(animTimer); animTimer = null; }
+    }
+
+    function rolePill(role) {
+      if (role === 'boss') return '<span class="pill warn">Boss</span>';
+      if (role === 'miniboss') return '<span class="pill warn">Miniboss</span>';
+      if (role === 'pet') return '<span class="pill ok">Pet</span>';
+      if (role === 'special') return '<span class="pill anim">Special</span>';
+      return '<span class="pill">Enemy</span>';
+    }
+
+    function bindWipeStage(stageEl, onMove) {
+      let dragging = false;
+      const updateFromClientX = (clientX) => {
+        const rect = stageEl.getBoundingClientRect();
+        if (!rect.width) return;
+        const pct = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+        stageEl.style.setProperty('--pos', pct.toFixed(2) + '%');
+        if (onMove) onMove(pct);
+      };
+      stageEl.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        try { stageEl.setPointerCapture(e.pointerId); } catch {}
+        updateFromClientX(e.clientX);
+      });
+      stageEl.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        updateFromClientX(e.clientX);
+      });
+      stageEl.addEventListener('pointerup', () => { dragging = false; });
+      stageEl.addEventListener('pointercancel', () => { dragging = false; });
+    }
+
+    function renderFilterBar() {
+      const bar = document.getElementById('filterBar');
+      const viewBtn = document.getElementById('viewModeBtn');
+      const bgBtn = document.getElementById('bgToggle');
+
+      if (tab === 'levels') {
+        viewBtn.style.display = '';
+        bgBtn.style.display = 'none';
+        viewBtn.textContent = levelViewMode === 'slider' ? 'View: Wipe Slider' : 'View: Side-by-Side';
+        const kinds = [
+          { id: 'all', label: `All Comparisons (${DATA.levelComparisons.length})` },
+          { id: 'historic', label: `v1.105 Archive vs. Now (${DATA.summary.historicComparisons})` },
+          { id: 'live', label: `Classic vs. 35mm Levels (${DATA.levelComparisons.length - DATA.summary.historicComparisons})` },
+        ];
+        bar.innerHTML = kinds.map(k =>
+          `<button class="btn ${selectedLevel === k.id ? 'on' : ''}" data-lf="${k.id}">${k.label}</button>`
+        ).join('');
+        bar.querySelectorAll('button[data-lf]').forEach(b => {
+          b.onclick = () => { selectedLevel = b.dataset.lf; render(); };
+        });
+        return;
+      }
+
+      viewBtn.style.display = 'none';
+      bgBtn.style.display = '';
+
+      if (tab === 'monsters') {
+        const lvlBtns = [
+          `<button class="btn ${selectedLevel === 'all' ? 'on' : ''}" data-lvl="all">All Levels (${DATA.summary.monstersTotal})</button>`,
+          ...DATA.levelsMeta.map(l =>
+            `<button class="btn ${selectedLevel === l.slug ? 'on' : ''}" data-lvl="${l.slug}">${l.num}. ${esc(l.slug)} (${l.count})</button>`
+          ),
+        ].join('');
+
+        const roleLabels = { all: 'All Roles', enemy: 'Enemies', boss: 'Bosses', miniboss: 'Minibosses', pet: 'Pets', special: 'Specials' };
+        const roleBtns = ['all', 'enemy', 'boss', 'miniboss', 'pet', 'special'].map(r =>
+          `<button class="btn ${selectedRole === r ? 'on' : ''}" data-role="${r}">${roleLabels[r]}</button>`
+        ).join('');
+
+        const toggles = `
+          <button class="btn ${only3Era ? 'on-ok' : ''}" id="toggle3Era">3-Era Full Chain (${DATA.summary.monstersWithEra2})</button>
+          <button class="btn ${onlyAnim ? 'on-purple' : ''}" id="toggleAnim">24fps Animated Now (${DATA.summary.monstersAnimated24fps})</button>
+        `;
+
+        bar.innerHTML = `<div style="display:flex;gap:6px;flex-wrap:wrap;width:100%;">${lvlBtns}</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;width:100%;margin-top:4px;">${roleBtns}<span style="width:8px;"></span>${toggles}</div>`;
+
+        bar.querySelectorAll('button[data-lvl]').forEach(b => { b.onclick = () => { selectedLevel = b.dataset.lvl; render(); }; });
+        bar.querySelectorAll('button[data-role]').forEach(b => { b.onclick = () => { selectedRole = b.dataset.role; render(); }; });
+        document.getElementById('toggle3Era').onclick = () => { only3Era = !only3Era; render(); };
+        document.getElementById('toggleAnim').onclick = () => { onlyAnim = !onlyAnim; render(); };
+        return;
+      }
+
+      if (tab === 'props') {
+        const cats = ['all', ...Array.from(new Set(DATA.props.map(p => p.category)))];
+        bar.innerHTML = cats.map(c =>
+          `<button class="btn ${selectedLevel === c ? 'on' : ''}" data-cat="${esc(c)}">${c === 'all' ? `All Items (${DATA.props.length})` : esc(c)}</button>`
+        ).join('');
+        bar.querySelectorAll('button[data-cat]').forEach(b => { b.onclick = () => { selectedLevel = b.dataset.cat; render(); }; });
+      }
+    }
+
+    function filteredLevels() {
+      const q = query.trim().toLowerCase();
+      return DATA.levelComparisons.filter(c => {
+        if (selectedLevel === 'historic' && c.kind !== 'historic') return false;
+        if (selectedLevel === 'live' && c.kind !== 'live') return false;
+        if (q && !(c.title + ' ' + c.slug + ' ' + c.subtitle).toLowerCase().includes(q)) return false;
+        return true;
+      });
+    }
+
+    function filteredMonsters() {
+      const q = query.trim().toLowerCase();
+      return DATA.monsters.filter(m => {
+        if (selectedLevel !== 'all' && m.level !== selectedLevel) return false;
+        if (selectedRole !== 'all') {
+          const normRole = (m.role === 'pack' || m.role === 'enemy') ? 'enemy' : m.role;
+          if (normRole !== selectedRole) return false;
+        }
+        if (only3Era && !m.era2) return false;
+        if (onlyAnim && !m.anim) return false;
+        if (q && !(m.name + ' ' + m.stem + ' ' + m.level + ' ' + m.levelTitle + ' ' + (m.notes || '')).toLowerCase().includes(q)) return false;
+        return true;
+      });
+    }
+
+    function filteredProps() {
+      const q = query.trim().toLowerCase();
+      return DATA.props.filter(p => {
+        if (selectedLevel !== 'all' && p.category !== selectedLevel) return false;
+        if (q && !(p.name + ' ' + p.category + ' ' + p.level + ' ' + p.levelTitle).toLowerCase().includes(q)) return false;
+        return true;
+      });
+    }
+
+    function buildLevelCardHtml(c, idx) {
+      const stage = levelViewMode === 'slider'
+        ? `<div class="cmp-stage" data-idx="${idx}" style="--pos:50%;">
+             <img src="./${esc(c.after.src)}" alt="${esc(c.after.label)}" loading="lazy" />
+             <div class="cmp-before-clip">
+               <img src="./${esc(c.before.src)}" alt="${esc(c.before.label)}" loading="lazy" />
+             </div>
+             <div class="cmp-divider"></div>
+             <div class="cmp-knob">⇄</div>
+             <span class="cmp-tag left">${esc(c.before.label)}</span>
+             <span class="cmp-tag right">${esc(c.after.label)}</span>
+           </div>`
+        : `<div class="cmp-side">
+             <div class="cmp-side-pane">
+               <img src="./${esc(c.before.src)}" alt="${esc(c.before.label)}" loading="lazy" />
+               <span class="cmp-tag left">${esc(c.before.label)}</span>
+             </div>
+             <div class="cmp-side-pane">
+               <img src="./${esc(c.after.src)}" alt="${esc(c.after.label)}" loading="lazy" />
+               <span class="cmp-tag right">${esc(c.after.label)}</span>
+             </div>
+           </div>`;
+
+      return `<div class="cmp-card ${c.featured ? 'featured' : ''}" data-card-idx="${idx}">
+        ${stage}
+        <div class="cmp-meta">
+          <div class="row" style="gap:8px;">
+            <div>
+              <h3>${esc(c.title)}</h3>
+              <div class="xs muted" style="margin-top:2px;">${esc(c.subtitle)}</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              ${c.kind === 'historic' ? '<span class="pill era2">v1.105 Archive</span>' : '<span class="pill era1">Live Engine</span>'}
+              ${c.styleRef ? `<button class="btn" data-ref-idx="${idx}">Style Ref</button>` : ''}
+              <button class="btn" data-open-lvl="${idx}">Expand ⤢</button>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    function renderLevels(root) {
+      const list = filteredLevels();
+      if (!list.length) {
+        root.innerHTML = '<div class="card muted">No level comparisons match that filter.</div>';
+        return;
+      }
+
+      const historic = list.filter(c => c.kind === 'historic');
+      const live = list.filter(c => c.kind === 'live');
+      const sections = [];
+
+      if (historic.length) {
+        sections.push(`<div class="section">
+          <div class="row">
+            <div>
+              <h2>Historical Archive: v1.105 Pre-PBR → Now (35mm PBR + 24fps)</h2>
+              <div class="xs muted" style="margin-top:2px;">Authentic archived screenshots from Dec 11 (procedural 3D era) dragged directly against today's photorealistic 35mm engine.</div>
+            </div>
+            <span class="pill era2">${historic.length} iconic matchups</span>
+          </div>
+          <div class="lvl-grid">${historic.map(c => buildLevelCardHtml(c, list.indexOf(c))).join('')}</div>
+        </div>`);
+      }
+
+      if (live.length) {
+        sections.push(`<div class="section">
+          <div class="row">
+            <div>
+              <h2>In-Game Evolution: Classic Original Sprites → 35mm Photorealistic</h2>
+              <div class="xs muted" style="margin-top:2px;">Side-by-side engine captures of all ${live.length} upgraded campaign levels running original Era 1 sprites vs. today's 35mm skin.</div>
+            </div>
+            <span class="pill era3">${live.length} upgraded worlds</span>
+          </div>
+          <div class="lvl-grid">${live.map(c => buildLevelCardHtml(c, list.indexOf(c))).join('')}</div>
+        </div>`);
+      }
+
+      root.innerHTML = sections.join('');
+
+      root.querySelectorAll('.cmp-stage').forEach(el => bindWipeStage(el));
+      root.querySelectorAll('button[data-open-lvl]').forEach(btn => {
+        btn.onclick = () => openLevelLightbox(list, Number(btn.dataset.openLvl));
+      });
+      root.querySelectorAll('button[data-ref-idx]').forEach(btn => {
+        btn.onclick = () => {
+          const item = list[Number(btn.dataset.refIdx)];
+          const refItem = {
+            ...item,
+            title: `${item.title} — vs. 35mm Style Ref`,
+            subtitle: `Comparing ${item.before.label} directly against the Option A 35mm Target Style Reference`,
+            after: { src: item.styleRef, label: '35mm Style Ref (Option A)' },
+          };
+          openLevelLightbox([refItem], 0);
+        };
+      });
+    }
+
+    function renderMonsters(root) {
+      const list = filteredMonsters();
+      if (!list.length) {
+        root.innerHTML = '<div class="card muted">No monsters match those filters.</div>';
+        return;
+      }
+
+      const byLevel = new Map();
+      list.forEach((m, i) => {
+        if (!byLevel.has(m.level)) byLevel.set(m.level, { num: m.levelNum, title: m.levelTitle, slug: m.level, items: [] });
+        byLevel.get(m.level).items.push({ m, idx: i });
+      });
+
+      const chk = checkerBg ? ' checker' : '';
+      const html = [];
+      for (const grp of byLevel.values()) {
+        const animCnt = grp.items.filter(x => x.m.anim).length;
+        html.push(`<div class="section">
+          <div class="row">
+            <div>
+              <h2>${grp.num}. ${esc(grp.title)} <span class="muted xs mono">(${esc(grp.slug)})</span></h2>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <span class="pill">${grp.items.length} creatures</span>
+              ${animCnt ? `<span class="pill anim">${animCnt} live 24fps ▶</span>` : '<span class="pill era3">35mm Cast Ready</span>'}
+            </div>
+          </div>
+          <div class="mon-grid">
+            ${grp.items.map(({ m, idx }) => {
+              const has2 = !!m.era2;
+              const colsCls = has2 ? 'cols-3' : 'cols-2';
+              const d1 = m.era1.dims ? `${m.era1.dims[0]}×${m.era1.dims[1]}` : '';
+              const d3 = m.era3.dims ? `${m.era3.dims[0]}×${m.era3.dims[1]}` : '';
+              return `<div class="mon-card" data-midx="${idx}">
+                <div class="mon-strip ${colsCls}">
+                  <div class="mon-slot pixel${chk}">
+                    <img loading="lazy" src="./${esc(m.era1.src)}" alt="${esc(m.name)} Era 1" />
+                    <span class="slot-lbl e1">Era 1 · Old</span>
+                  </div>
+                  ${has2 ? `<div class="mon-slot${chk}">
+                    <img loading="lazy" src="./${esc(m.era2.src)}" alt="${esc(m.name)} Era 2" />
+                    <span class="slot-lbl e2">Era 2 · 3D</span>
+                  </div>` : ''}
+                  <div class="mon-slot${chk}">
+                    <img loading="lazy" src="./${esc(m.era3.src)}" alt="${esc(m.name)} Now" />
+                    ${m.anim ? `<span class="anim-badge">▶ ${m.anim.frameCount}f</span>` : ''}
+                    <span class="slot-lbl e3">Now · 35mm</span>
+                  </div>
+                </div>
+                <div class="mon-cap">
+                  <div class="row" style="gap:6px;">
+                    <strong style="font-size:13px;">${esc(m.name)}</strong>
+                    ${rolePill(m.role)}
+                  </div>
+                  <div class="xxs muted mono">${d1 ? `${d1} (${m.era1.kb}KB)` : ''} → ${d3 ? `${d3} (${m.era3.kb}KB)` : ''}${m.anim ? ` · ${m.anim.fps}fps` : ''}</div>
+                </div>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>`);
+      }
+
+      root.innerHTML = html.join('');
+      root.querySelectorAll('.mon-card').forEach(card => {
+        card.onclick = () => openEntityLightbox('monster', list, Number(card.dataset.midx));
+      });
+    }
+
+    function renderProps(root) {
+      const list = filteredProps();
+      if (!list.length) {
+        root.innerHTML = '<div class="card muted">No artifacts or props match that filter.</div>';
+        return;
+      }
+      const chk = checkerBg ? ' checker' : '';
+      root.innerHTML = `<div class="section">
+        <div class="row">
+          <div>
+            <h2>Artifacts, Cutscenes, Obstacles &amp; Sky Flybys</h2>
+            <div class="xs muted" style="margin-top:2px;">Upgraded photorealistic level artifacts, cutscenes, props, and sky elements compared against their original Era 1 sprites.</div>
+          </div>
+          <span class="pill era3">${list.length} upgraded elements</span>
+        </div>
+        <div class="mon-grid">
+          ${list.map((p, idx) => {
+            const has2 = !!p.era2;
+            const d1 = p.era1.dims ? `${p.era1.dims[0]}×${p.era1.dims[1]}` : '';
+            const d3 = p.era3.dims ? `${p.era3.dims[0]}×${p.era3.dims[1]}` : '';
+            return `<div class="mon-card" data-pidx="${idx}">
+              <div class="mon-strip ${has2 ? 'cols-3' : 'cols-2'}">
+                <div class="mon-slot pixel${chk}">
+                  <img loading="lazy" src="./${esc(p.era1.src)}" alt="${esc(p.name)} Era 1" />
+                  <span class="slot-lbl e1">Era 1 · Old</span>
+                </div>
+                ${has2 ? `<div class="mon-slot${chk}">
+                  <img loading="lazy" src="./${esc(p.era2.src)}" alt="${esc(p.name)} Era 2" />
+                  <span class="slot-lbl e2">Era 2 · 3D</span>
+                </div>` : ''}
+                <div class="mon-slot${chk}">
+                  <img loading="lazy" src="./${esc(p.era3.src)}" alt="${esc(p.name)} Now" />
+                  ${p.anim ? `<span class="anim-badge">▶ ${p.anim.frameCount}f</span>` : ''}
+                  <span class="slot-lbl e3">Now · 35mm</span>
+                </div>
+              </div>
+              <div class="mon-cap">
+                <div class="row" style="gap:6px;">
+                  <strong style="font-size:13px;">${esc(p.name)}</strong>
+                  <span class="pill">${esc(p.category)}</span>
+                </div>
+                <div class="xxs muted mono">${esc(p.levelTitle)} · ${d1} (${p.era1.kb}KB) → ${d3} (${p.era3.kb}KB)</div>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>`;
+
+      root.querySelectorAll('.mon-card').forEach(card => {
+        card.onclick = () => openEntityLightbox('prop', list, Number(card.dataset.pidx));
+      });
+    }
+
+    function render() {
+      if (!DATA) return;
+      renderFilterBar();
+      const root = document.getElementById('content');
+      if (tab === 'levels') renderLevels(root);
+      else if (tab === 'monsters') renderMonsters(root);
+      else renderProps(root);
+    }
+
+    /* ---------------- LIGHTBOX ---------------- */
+    function openLevelLightbox(items, idx) {
+      stopAnim();
+      lbKind = 'level';
+      lbItems = items;
+      lbIndex = idx;
+      lbMode = 'wipe';
+      lbWipePos = 50;
+      document.getElementById('lightbox').classList.add('open');
+      renderLightbox();
+    }
+
+    function openEntityLightbox(kind, items, idx) {
+      stopAnim();
+      lbKind = kind;
+      lbItems = items;
+      lbIndex = idx;
+      lbMode = 'timeline';
+      lbWipeFrom = 'era1';
+      lbWipePos = 50;
+      document.getElementById('lightbox').classList.add('open');
+      renderLightbox();
+    }
+
+    function closeLightbox() {
+      stopAnim();
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    function drawAnimCanvas() {
+      const cvs = document.getElementById('lbAnimCanvas');
+      if (!cvs || !animAtlas || !animAtlas.img || !animAtlas.img.complete || !animFrames.length) return;
+      const f = animFrames[animCursor % animFrames.length];
+      const ctx = cvs.getContext('2d');
+      const { cols, cell, img } = animAtlas;
+      const col = f.idx % cols;
+      const row = Math.floor(f.idx / cols);
+      ctx.clearRect(0, 0, cvs.width, cvs.height);
+      ctx.drawImage(img, col * cell, row * cell, cell, cell, 0, 0, cvs.width, cvs.height);
+      const lbl = document.getElementById('animFrameLabel');
+      if (lbl) lbl.textContent = `${f.label} (${animCursor + 1}/${animFrames.length}) · ${Math.round((f.fps || animAtlas.fps) * animSpeed)}fps`;
+    }
+
+    function scheduleAnim() {
+      stopAnim();
+      if (!animPlaying || !animFrames.length) return;
+      const f = animFrames[animCursor % animFrames.length];
+      const ms = Math.max(16, Math.round(1000 / ((f.fps || (animAtlas?.fps || 24)) * animSpeed)));
+      animTimer = setTimeout(() => {
+        animCursor = (animCursor + 1) % animFrames.length;
+        drawAnimCanvas();
+        scheduleAnim();
+      }, ms);
+    }
+
+    function startEntityAnim(animMeta) {
+      stopAnim();
+      animAtlas = null;
+      animAllFrames = animMeta.frames || [];
+      animStateFilter = 'all';
+      animFrames = animAllFrames;
+      animCursor = 0;
+      animPlaying = true;
+      animSpeed = 1;
+
+      const img = new Image();
+      animAtlas = { ...animMeta, img };
+      img.onload = () => {
+        const staticImg = document.getElementById('lbEra3Static');
+        const cvs = document.getElementById('lbAnimCanvas');
+        if (staticImg) staticImg.style.display = 'none';
+        if (cvs) cvs.style.display = 'block';
+        drawAnimCanvas();
+        scheduleAnim();
+      };
+      img.src = './' + animMeta.atlas;
+    }
+
+    function renderLightbox() {
+      stopAnim();
+      const item = lbItems[lbIndex];
+      if (!item) return;
+
+      const modeTimelineBtn = document.getElementById('lbModeTimeline');
+      const modeWipeBtn = document.getElementById('lbModeWipe');
+      const wipeSrcBtn = document.getElementById('lbWipeSrc');
+      const bgBtn = document.getElementById('lbBg');
+      const body = document.getElementById('lbBody');
+      const chk = checkerBg ? ' checker' : '';
+
+      document.getElementById('lbPrev').style.display = lbItems.length > 1 ? '' : 'none';
+      document.getElementById('lbNext').style.display = lbItems.length > 1 ? '' : 'none';
+      bgBtn.textContent = checkerBg ? 'Stage: Checker' : 'Stage: Spotlight';
+
+      if (lbKind === 'level') {
+        document.getElementById('lbName').textContent = item.title;
+        document.getElementById('lbSubtitle').textContent = item.subtitle;
+        modeTimelineBtn.textContent = 'Side-by-Side';
+        modeTimelineBtn.className = 'btn ' + (lbMode === 'timeline' ? 'on' : '');
+        modeWipeBtn.className = 'btn ' + (lbMode === 'wipe' ? 'on' : '');
+        wipeSrcBtn.style.display = 'none';
+        bgBtn.style.display = 'none';
+
+        if (lbMode === 'wipe') {
+          body.innerHTML = `<div class="lb-wipe-wrap">
+            <div id="lbWipeStage" class="lb-wipe-stage wide" style="--pos:${lbWipePos}%;">
+              <img src="./${esc(item.after.src)}" alt="${esc(item.after.label)}" />
+              <div class="cmp-before-clip">
+                <img src="./${esc(item.before.src)}" alt="${esc(item.before.label)}" />
+              </div>
+              <div class="cmp-divider"></div>
+              <div class="cmp-knob">⇄</div>
+              <span class="cmp-tag left">${esc(item.before.label)}</span>
+              <span class="cmp-tag right">${esc(item.after.label)}</span>
+            </div>
+            <input id="lbRange" class="range-slider" type="range" min="0" max="100" value="${lbWipePos}" />
+            <div class="xs muted">Drag directly on the image or use the slider above to scrub Then ↔ Now</div>
+          </div>`;
+          const st = document.getElementById('lbWipeStage');
+          const rng = document.getElementById('lbRange');
+          bindWipeStage(st, (pct) => { lbWipePos = Math.round(pct); rng.value = lbWipePos; });
+          rng.oninput = () => { lbWipePos = Number(rng.value); st.style.setProperty('--pos', lbWipePos + '%'); };
+        } else {
+          body.innerHTML = `<div class="lb-timeline cols-2">
+            <div class="lb-cell">
+              <div class="cmp-side-pane"><img src="./${esc(item.before.src)}" alt="" /></div>
+              <div class="lb-cell-meta"><strong style="color:#fcd34d;">${esc(item.before.label)}</strong></div>
+            </div>
+            <div class="lb-cell e3">
+              <div class="cmp-side-pane"><img src="./${esc(item.after.src)}" alt="" /></div>
+              <div class="lb-cell-meta"><strong style="color:#6ee7b7;">${esc(item.after.label)}</strong></div>
+            </div>
+          </div>`;
+        }
+        return;
+      }
+
+      // Monster or Prop lightbox
+      bgBtn.style.display = '';
+      modeTimelineBtn.textContent = item.era2 ? '3-Era Timeline' : 'Side-by-Side';
+      modeTimelineBtn.className = 'btn ' + (lbMode === 'timeline' ? 'on' : '');
+      modeWipeBtn.className = 'btn ' + (lbMode === 'wipe' ? 'on' : '');
+
+      const subParts = [item.levelTitle];
+      if (item.notes) subParts.push(item.notes);
+      document.getElementById('lbName').textContent = item.name;
+      document.getElementById('lbSubtitle').textContent = subParts.join(' · ');
+
+      if (lbMode === 'wipe') {
+        const has2 = !!item.era2;
+        if (!has2) lbWipeFrom = 'era1';
+        wipeSrcBtn.style.display = has2 ? '' : 'none';
+        wipeSrcBtn.textContent = lbWipeFrom === 'era1' ? 'Compare: Era 1 ↔ Now' : 'Compare: Era 2 3D ↔ Now';
+        const beforeObj = lbWipeFrom === 'era2' && item.era2 ? item.era2 : item.era1;
+        const beforePixel = lbWipeFrom === 'era1' ? ' class="pixel"' : '';
+
+        body.innerHTML = `<div class="lb-wipe-wrap">
+          <div id="lbWipeStage" class="lb-wipe-stage${chk}" style="--pos:${lbWipePos}%;">
+            <img src="./${esc(item.era3.src)}" alt="Now 35mm" />
+            <div class="cmp-before-clip">
+              <img${beforePixel} src="./${esc(beforeObj.src)}" alt="${esc(beforeObj.label)}" />
+            </div>
+            <div class="cmp-divider"></div>
+            <div class="cmp-knob">⇄</div>
+            <span class="cmp-tag left">${esc(beforeObj.label)}</span>
+            <span class="cmp-tag right">${esc(item.era3.label)}</span>
+          </div>
+          <input id="lbRange" class="range-slider" type="range" min="0" max="100" value="${lbWipePos}" />
+          <div class="xs muted">Drag across the sprite to scrub ${esc(beforeObj.label)} ↔ Now 35mm</div>
+        </div>`;
+
+        const st = document.getElementById('lbWipeStage');
+        const rng = document.getElementById('lbRange');
+        bindWipeStage(st, (pct) => { lbWipePos = Math.round(pct); rng.value = lbWipePos; });
+        rng.oninput = () => { lbWipePos = Number(rng.value); st.style.setProperty('--pos', lbWipePos + '%'); };
+        return;
+      }
+
+      // 3-Era Timeline Mode (with live 24fps canvas in Era 3 when animated!)
+      wipeSrcBtn.style.display = 'none';
+      const colsCls = item.era2 ? 'cols-3' : 'cols-2';
+      const d1 = item.era1.dims ? `${item.era1.dims[0]}×${item.era1.dims[1]} · ${item.era1.kb}KB` : '';
+      const d3 = item.era3.dims ? `${item.era3.dims[0]}×${item.era3.dims[1]} · ${item.era3.kb}KB` : '';
+
+      let animPanelHtml = '';
+      if (item.anim) {
+        const states = ['all', ...(item.anim.states || [])];
+        animPanelHtml = `<div class="lb-anim-panel">
+          <div id="animFrameLabel" class="mono xs">Loading 24fps WebP atlas…</div>
+          <div class="lb-bar">
+            <button id="animPlayBtn" class="btn on">⏸ Pause</button>
+            <button id="animPrevF" class="btn">◀ Frame</button>
+            <button id="animNextF" class="btn">Frame ▶</button>
+            <span style="width:6px;"></span>
+            ${[0.25, 0.5, 1, 2].map(s => `<button data-spd="${s}" class="btn ${s === 1 ? 'on' : ''}">${s}×</button>`).join('')}
+          </div>
+          <div class="lb-bar" id="lbStateChips">
+            ${states.map(s => `<button data-st="${esc(s)}" class="btn ${s === 'all' ? 'on' : ''}">${s === 'all' ? `All (${item.anim.frameCount}f)` : esc(s[0].toUpperCase() + s.slice(1))}</button>`).join('')}
+          </div>
+        </div>`;
+      }
+
+      body.innerHTML = `<div class="lb-timeline ${colsCls}">
+        <div class="lb-cell">
+          <div class="lb-cell-stage pixel${chk}">
+            <img src="./${esc(item.era1.src)}" alt="${esc(item.name)} Era 1" />
+          </div>
+          <div class="lb-cell-meta">
+            <span class="pill era1">Era 1 · Original</span>
+            <span class="xxs muted mono">${esc(d1)}</span>
+          </div>
+        </div>
+        ${item.era2 ? `<div class="lb-cell">
+          <div class="lb-cell-stage${chk}">
+            <img src="./${esc(item.era2.src)}" alt="${esc(item.name)} Era 2" />
+          </div>
+          <div class="lb-cell-meta">
+            <span class="pill era2">Era 2 · Procedural 3D</span>
+            <span class="xxs muted mono">v1.105</span>
+          </div>
+        </div>` : ''}
+        <div class="lb-cell e3">
+          <div class="lb-cell-stage${chk}">
+            <img id="lbEra3Static" src="./${esc(item.era3.src)}" alt="${esc(item.name)} Now" />
+            ${item.anim ? '<canvas id="lbAnimCanvas" width="384" height="384" style="display:none;"></canvas>' : ''}
+          </div>
+          <div class="lb-cell-meta">
+            <span class="pill era3">${item.anim ? `Now · 35mm (${item.anim.frameCount}f 24fps)` : 'Now · 35mm Cast'}</span>
+            <span class="xxs muted mono">${esc(d3)}</span>
+          </div>
+        </div>
+      </div>${animPanelHtml}`;
+
+      if (item.anim) {
+        startEntityAnim(item.anim);
+        document.getElementById('animPlayBtn').onclick = (e) => {
+          animPlaying = !animPlaying;
+          e.currentTarget.textContent = animPlaying ? '⏸ Pause' : '▶ Play';
+          e.currentTarget.classList.toggle('on', animPlaying);
+          if (animPlaying) scheduleAnim(); else stopAnim();
+        };
+        document.getElementById('animPrevF').onclick = () => {
+          animPlaying = false;
+          document.getElementById('animPlayBtn').textContent = '▶ Play';
+          document.getElementById('animPlayBtn').classList.remove('on');
+          stopAnim();
+          animCursor = (animCursor - 1 + animFrames.length) % animFrames.length;
+          drawAnimCanvas();
+        };
+        document.getElementById('animNextF').onclick = () => {
+          animPlaying = false;
+          document.getElementById('animPlayBtn').textContent = '▶ Play';
+          document.getElementById('animPlayBtn').classList.remove('on');
+          stopAnim();
+          animCursor = (animCursor + 1) % animFrames.length;
+          drawAnimCanvas();
+        };
+        body.querySelectorAll('button[data-spd]').forEach(b => {
+          b.onclick = () => {
+            animSpeed = Number(b.dataset.spd);
+            body.querySelectorAll('button[data-spd]').forEach(x => x.classList.toggle('on', x === b));
+            if (animPlaying) scheduleAnim(); else drawAnimCanvas();
+          };
+        });
+        body.querySelectorAll('button[data-st]').forEach(b => {
+          b.onclick = () => {
+            animStateFilter = b.dataset.st;
+            animFrames = animStateFilter === 'all' ? animAllFrames : animAllFrames.filter(f => f.state === animStateFilter);
+            animCursor = 0;
+            body.querySelectorAll('button[data-st]').forEach(x => x.classList.toggle('on', x === b));
+            drawAnimCanvas();
+            if (animPlaying) scheduleAnim();
+          };
+        });
+      }
+    }
+
+    /* ---------------- EVENTS & BOOT ---------------- */
+    document.getElementById('tabs').querySelectorAll('button[data-tab]').forEach(btn => {
+      btn.onclick = () => {
+        tab = btn.dataset.tab;
+        selectedLevel = 'all';
+        selectedRole = 'all';
+        document.getElementById('tabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', b === btn));
+        render();
+      };
+    });
+
+    document.getElementById('viewModeBtn').onclick = () => {
+      levelViewMode = levelViewMode === 'slider' ? 'side' : 'slider';
+      render();
+    };
+
+    document.getElementById('bgToggle').onclick = () => {
+      checkerBg = !checkerBg;
+      document.getElementById('bgToggle').textContent = checkerBg ? 'Stage: Checker' : 'Stage: Spotlight';
+      render();
+    };
+
+    document.getElementById('searchBox').oninput = (e) => {
+      query = e.target.value;
+      render();
+    };
+
+    document.getElementById('lbModeTimeline').onclick = () => { lbMode = 'timeline'; renderLightbox(); };
+    document.getElementById('lbModeWipe').onclick = () => { lbMode = 'wipe'; renderLightbox(); };
+    document.getElementById('lbWipeSrc').onclick = () => {
+      lbWipeFrom = lbWipeFrom === 'era1' ? 'era2' : 'era1';
+      renderLightbox();
+    };
+    document.getElementById('lbBg').onclick = () => { checkerBg = !checkerBg; renderLightbox(); };
+    document.getElementById('lbPrev').onclick = () => { lbIndex = (lbIndex - 1 + lbItems.length) % lbItems.length; renderLightbox(); };
+    document.getElementById('lbNext').onclick = () => { lbIndex = (lbIndex + 1) % lbItems.length; renderLightbox(); };
+    document.getElementById('lbClose').onclick = closeLightbox;
+    document.getElementById('lightbox').addEventListener('click', (e) => {
+      if (e.target.id === 'lightbox') closeLightbox();
+    });
+    window.addEventListener('keydown', (e) => {
+      if (!document.getElementById('lightbox').classList.contains('open')) return;
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowLeft' && lbItems.length > 1) { lbIndex = (lbIndex - 1 + lbItems.length) % lbItems.length; renderLightbox(); }
+      else if (e.key === 'ArrowRight' && lbItems.length > 1) { lbIndex = (lbIndex + 1) % lbItems.length; renderLightbox(); }
+      else if (e.key === ' ' && document.getElementById('animPlayBtn')) { e.preventDefault(); document.getElementById('animPlayBtn').click(); }
+    });
+
+    async function boot() {
+      const params = new URLSearchParams(location.search);
+      if (['levels', 'monsters', 'props'].includes(params.get('tab'))) {
+        tab = params.get('tab');
+        document.getElementById('tabs').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+      }
+      if (params.get('level')) selectedLevel = params.get('level');
+
+      const res = await fetch('./evolution.json?t=' + Date.now(), { cache: 'no-store' });
+      DATA = await res.json();
+      const s = DATA.summary;
+      document.getElementById('subline').textContent =
+        `${s.monstersTotal} creatures across ${s.levelsCovered} levels (${s.monstersWithEra2} full 3-era chains · ${s.monstersAnimated24fps} live 24fps) · ${s.levelComparisons} level comparisons · ${s.propsTotal} artifacts & props · Updated ${DATA.updatedAt}`;
+      render();
+    }
+    boot().catch(err => {
+      document.getElementById('subline').textContent = 'Failed to load evolution.json: ' + err.message;
+    });
+  </script>
+</body>
+</html>

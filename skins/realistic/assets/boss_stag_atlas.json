@@ -1,0 +1,284 @@
+{
+  "stem": "boss_stag",
+  "level": "woods",
+  "cols": 12,
+  "rows": 8,
+  "cell": 320,
+  "gutter": 3,
+  "totalFrames": 90,
+  "fps": 24,
+  "nativeKeyframes": {
+    "s0_walk": 4,
+    "s0_grab": 1,
+    "s0_throw": 1,
+    "s1_walk": 4,
+    "s1_grab": 1,
+    "s1_throw": 1,
+    "s2_walk": 4,
+    "s2_grab": 1,
+    "s2_throw": 1,
+    "s3_walk": 4,
+    "s3_grab": 1,
+    "s3_throw": 1,
+    "s4_walk": 4,
+    "s4_grab": 1,
+    "s4_throw": 1,
+    "s5_walk": 4,
+    "s5_grab": 1,
+    "s5_throw": 1,
+    "s6_walk": 4,
+    "s6_grab": 1,
+    "s6_throw": 1,
+    "s7_walk": 4,
+    "s7_grab": 1,
+    "s7_throw": 1,
+    "s8_walk": 4,
+    "s8_grab": 1,
+    "s8_throw": 1,
+    "s9_walk": 4,
+    "s9_grab": 1,
+    "s9_throw": 1,
+    "s10_walk": 4,
+    "s10_grab": 1,
+    "s10_throw": 1,
+    "s11_walk": 4,
+    "s11_grab": 1,
+    "s11_throw": 1,
+    "s12_walk": 4,
+    "s12_grab": 1,
+    "s12_throw": 1,
+    "s13_walk": 4,
+    "s13_grab": 1,
+    "s13_throw": 1,
+    "s14_walk": 4,
+    "s14_grab": 1,
+    "s14_throw": 1
+  },
+  "states": {
+    "s0_walk": {
+      "start": 0,
+      "count": 4,
+      "fps": 8
+    },
+    "s0_grab": {
+      "start": 4,
+      "count": 1,
+      "fps": 6
+    },
+    "s0_throw": {
+      "start": 5,
+      "count": 1,
+      "fps": 6
+    },
+    "s1_walk": {
+      "start": 6,
+      "count": 4,
+      "fps": 8
+    },
+    "s1_grab": {
+      "start": 10,
+      "count": 1,
+      "fps": 6
+    },
+    "s1_throw": {
+      "start": 11,
+      "count": 1,
+      "fps": 6
+    },
+    "s2_walk": {
+      "start": 12,
+      "count": 4,
+      "fps": 8
+    },
+    "s2_grab": {
+      "start": 16,
+      "count": 1,
+      "fps": 6
+    },
+    "s2_throw": {
+      "start": 17,
+      "count": 1,
+      "fps": 6
+    },
+    "s3_walk": {
+      "start": 18,
+      "count": 4,
+      "fps": 8
+    },
+    "s3_grab": {
+      "start": 22,
+      "count": 1,
+      "fps": 6
+    },
+    "s3_throw": {
+      "start": 23,
+      "count": 1,
+      "fps": 6
+    },
+    "s4_walk": {
+      "start": 24,
+      "count": 4,
+      "fps": 8
+    },
+    "s4_grab": {
+      "start": 28,
+      "count": 1,
+      "fps": 6
+    },
+    "s4_throw": {
+      "start": 29,
+      "count": 1,
+      "fps": 6
+    },
+    "s5_walk": {
+      "start": 30,
+      "count": 4,
+      "fps": 8
+    },
+    "s5_grab": {
+      "start": 34,
+      "count": 1,
+      "fps": 6
+    },
+    "s5_throw": {
+      "start": 35,
+      "count": 1,
+      "fps": 6
+    },
+    "s6_walk": {
+      "start": 36,
+      "count": 4,
+      "fps": 8
+    },
+    "s6_grab": {
+      "start": 40,
+      "count": 1,
+      "fps": 6
+    },
+    "s6_throw": {
+      "start": 41,
+      "count": 1,
+      "fps": 6
+    },
+    "s7_walk": {
+      "start": 42,
+      "count": 4,
+      "fps": 8
+    },
+    "s7_grab": {
+      "start": 46,
+      "count": 1,
+      "fps": 6
+    },
+    "s7_throw": {
+      "start": 47,
+      "count": 1,
+      "fps": 6
+    },
+    "s8_walk": {
+      "start": 48,
+      "count": 4,
+      "fps": 8
+    },
+    "s8_grab": {
+      "start": 52,
+      "count": 1,
+      "fps": 6
+    },
+    "s8_throw": {
+      "start": 53,
+      "count": 1,
+      "fps": 6
+    },
+    "s9_walk": {
+      "start": 54,
+      "count": 4,
+      "fps": 8
+    },
+    "s9_grab": {
+      "start": 58,
+      "count": 1,
+      "fps": 6
+    },
+    "s9_throw": {
+      "start": 59,
+      "count": 1,
+      "fps": 6
+    },
+    "s10_walk": {
+      "start": 60,
+      "count": 4,
+      "fps": 8
+    },
+    "s10_grab": {
+      "start": 64,
+      "count": 1,
+      "fps": 6
+    },
+    "s10_throw": {
+      "start": 65,
+      "count": 1,
+      "fps": 6
+    },
+    "s11_walk": {
+      "start": 66,
+      "count": 4,
+      "fps": 8
+    },
+    "s11_grab": {
+      "start": 70,
+      "count": 1,
+      "fps": 6
+    },
+    "s11_throw": {
+      "start": 71,
+      "count": 1,
+      "fps": 6
+    },
+    "s12_walk": {
+      "start": 72,
+      "count": 4,
+      "fps": 8
+    },
+    "s12_grab": {
+      "start": 76,
+      "count": 1,
+      "fps": 6
+    },
+    "s12_throw": {
+      "start": 77,
+      "count": 1,
+      "fps": 6
+    },
+    "s13_walk": {
+      "start": 78,
+      "count": 4,
+      "fps": 8
+    },
+    "s13_grab": {
+      "start": 82,
+      "count": 1,
+      "fps": 6
+    },
+    "s13_throw": {
+      "start": 83,
+      "count": 1,
+      "fps": 6
+    },
+    "s14_walk": {
+      "start": 84,
+      "count": 4,
+      "fps": 8
+    },
+    "s14_grab": {
+      "start": 88,
+      "count": 1,
+      "fps": 6
+    },
+    "s14_throw": {
+      "start": 89,
+      "count": 1,
+      "fps": 6
+    }
+  }
+}

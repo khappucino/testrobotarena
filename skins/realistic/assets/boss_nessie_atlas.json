@@ -1,0 +1,38 @@
+{
+  "stem": "boss_nessie",
+  "level": "river",
+  "cols": 12,
+  "rows": 6,
+  "cell": 320,
+  "gutter": 3,
+  "totalFrames": 64,
+  "fps": 24,
+  "nativeKeyframes": {
+    "idle": 4,
+    "whip": 4,
+    "bite": 4,
+    "flee": 4
+  },
+  "states": {
+    "idle": {
+      "start": 0,
+      "count": 16,
+      "fps": 12
+    },
+    "whip": {
+      "start": 16,
+      "count": 16,
+      "fps": 24
+    },
+    "bite": {
+      "start": 32,
+      "count": 16,
+      "fps": 24
+    },
+    "flee": {
+      "start": 48,
+      "count": 16,
+      "fps": 24
+    }
+  }
+}

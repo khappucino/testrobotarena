@@ -1,0 +1,494 @@
+{
+  "updatedAt": "2026-12-19 20:22 UTC",
+  "gauntlets": [
+    {
+      "id": "house_renovation",
+      "level": "house",
+      "levelTitle": "Level 1 \u00b7 The Haunted House",
+      "category": "gauntlet",
+      "stage": 5,
+      "title": "House Full Architectural Renovation, 3D Furniture, Moonlit Shafts & 0-Overlap Bubbles",
+      "rounds": "3 Waves (Stages 1\u20135 \u00b7 v1.134.0)",
+      "status": "Converged",
+      "commit": "",
+      "issueUrl": "https://github.com/khappucino/robotoarena/issues/447",
+      "metrics": "Cell 4.2\u21922.7m \u00b7 Ceil 6.8\u21923.8m \u00b7 Avg 53.8 draws \u00b7 Hat Man FG 9.1 vs BG 35.0 (d=-25.9) \u00b7 0.00% clip \u00b7 0 bubble overlaps \u00b7 18.3 MB Desktop / 37.5 MB Mobile VRAM",
+      "summary": "Rescaled all 12 rooms from 6.8m hangars to authentic 1980s residential proportions; replaced pitch-black rooms (96\u201398% <12 lum) with cohesive 35mm practical tungsten + cyan CRT lighting and solid dark-safe monster backlighting; authored 14 merged 3D furniture & balustrade families (<=7 draw calls, zero extra VRAM); added 1-draw-call soft-feathered moonlit window shafts (#98bcdf) and 26 warm-cream dust motes; and built zero-thrash 2D word-bubble anti-overlap relaxation with dynamic mobile 390\u00d7440 banner/HUD clearance.",
+      "sheet": "previews/house_renovation/house_renovation_progression.jpg",
+      "shots": [
+        {
+          "label": "Full Progression (Before \u2192 W1 \u2192 W2 \u2192 v1.134.0)",
+          "src": "previews/house_renovation/house_renovation_progression.jpg",
+          "kb": 377
+        },
+        {
+          "label": "Winner \u00b7 Desktop 1280\u00d7720 Showcase",
+          "src": "previews/house_renovation/house_winner_desktop.jpg",
+          "kb": 438
+        },
+        {
+          "label": "Winner \u00b7 Mobile 390\u00d7440 Showcase",
+          "src": "previews/house_renovation/house_winner_mobile.jpg",
+          "kb": 268
+        },
+        {
+          "label": "Wave 2 \u00b7 Authored 3D Furniture (Stage 3)",
+          "src": "previews/house_renovation/stage3_3d_furniture.jpg",
+          "kb": 770
+        },
+        {
+          "label": "Wave 1 \u00b7 Scale & 35mm Backlighting (Stages 1\u20132)",
+          "src": "previews/house_renovation/stage1_2_scale_lighting.jpg",
+          "kb": 556
+        }
+      ],
+      "sheetKb": 377
+    },
+    {
+      "id": "woods_close_range",
+      "level": "woods",
+      "levelTitle": "Level 2 \u00b7 The Dark Woods",
+      "category": "gauntlet",
+      "stage": 5,
+      "title": "Woods Close-Range Lighting, Soft-Shoulder Cap & Radial Damage Vignette",
+      "rounds": "3 Rounds (R1\u2013R3 \u00b7 v1.132.0)",
+      "status": "Converged",
+      "commit": "",
+      "issueUrl": "https://github.com/khappucino/robotoarena/issues/447",
+      "metrics": "Birch p95 52.5 \u00b7 Fallen Log p95 39.3 \u00b7 Mobile 1.8m Melee 0.0% >=200 clip \u00b7 Soft-shoulder <=0.988",
+      "summary": "Eliminated close-range flashlight/lamp light stacking on foreground silver birches, fallen logs, and 1.6m\u20132.5m mobile portrait melee enemies; capped SpriteReliefPlugin diffuse soft-shoulder asymptote at 0.988; moved Trailhead lamp down-trail; darkened birch bark & fallen log albedo; and replaced flat #d90d0d damage wash with an edge-only crimson radial vignette preserving crisp midnight-blue skies.",
+      "sheet": "previews/close_range_woods/woods_closerange_progression.jpg",
+      "shots": [
+        {
+          "label": "Before / After Progression",
+          "src": "previews/close_range_woods/woods_closerange_progression.jpg",
+          "kb": 307
+        },
+        {
+          "label": "Winner \u00b7 Desktop Trailhead",
+          "src": "previews/close_range_woods/woods_closerange_winner_desktop.jpg",
+          "kb": 140
+        },
+        {
+          "label": "Winner \u00b7 Mobile 1.8m Melee",
+          "src": "previews/close_range_woods/woods_closerange_winner_mobile_melee.jpg",
+          "kb": 39
+        }
+      ],
+      "sheetKb": 307
+    },
+    {
+      "id": "woods_enemies",
+      "level": "woods",
+      "levelTitle": "Level 2 \u00b7 The Dark Woods",
+      "category": "gauntlet",
+      "stage": 4,
+      "title": "Woods Enemy Look, Specular Guardrail & 3D Relief",
+      "rounds": "4 Rounds (R1\u2013R4)",
+      "status": "Converged",
+      "commit": "72cc436",
+      "issueUrl": "https://github.com/khappucino/robotoarena/issues/447#issuecomment-7826188356",
+      "metrics": "Lum 23.1 \u00b7 p50 15 \u00b7 p98 118 \u00b7 0.0% highlight clip \u00b7 22 MB Desktop / 37.5 MB Mobile VRAM",
+      "summary": "Eliminated the 35.7x specular blowout & chrome blotches, added a permanent matte-sprite specular guardrail in bakedLight.ts, and upgraded GPU SpriteReliefPlugin with 3D cylindrical curvature, filmic soft-shoulder diffuse compression, albedo-modulated specular, and cool moon rim.",
+      "sheet": "previews/enemies_woods/woods_enemies_gauntlet.jpg",
+      "shots": [
+        {
+          "label": "Progression Sheet",
+          "src": "previews/enemies_woods/woods_enemies_gauntlet.jpg",
+          "kb": 273
+        },
+        {
+          "label": "Raw vs Live Close-Ups",
+          "src": "previews/enemies_woods/woods_enemies_winner_closeup.jpg",
+          "kb": 232
+        },
+        {
+          "label": "Winner \u00b7 Desktop",
+          "src": "previews/enemies_woods/woods_enemies_winner_desktop.jpg",
+          "kb": 198
+        },
+        {
+          "label": "Winner \u00b7 Mobile",
+          "src": "previews/enemies_woods/woods_enemies_winner_mobile.jpg",
+          "kb": 87
+        }
+      ],
+      "sheetKb": 273
+    },
+    {
+      "id": "woods_trees",
+      "level": "woods",
+      "levelTitle": "Level 2 \u00b7 The Dark Woods",
+      "category": "gauntlet",
+      "stage": 3,
+      "title": "Woods 3D Forest Trees & Feathered Foliage",
+      "rounds": "5 Rounds (R1\u2013R5)",
+      "status": "Converged",
+      "commit": "eb6109b",
+      "issueUrl": "https://github.com/khappucino/robotoarena/issues/447#issuecomment-7825080234",
+      "metrics": "50\u201353 draw calls (down from 63) \u00b7 8 tree archetypes \u00b7 2 merged feathered foliage buffers",
+      "summary": "Replaced toy-cone pines and rigid dowel birches with curved fluted multi-segment trunks, mossy buttress roots, connected forked limbs, and single-draw-call alpha-cutout PNW conifer needle sprays & airy birch twig lacework matched to woods_ref.png.",
+      "sheet": "previews/trees_woods/woods_trees_gauntlet.jpg",
+      "shots": [
+        {
+          "label": "Progression Sheet",
+          "src": "previews/trees_woods/woods_trees_gauntlet.jpg",
+          "kb": 596
+        },
+        {
+          "label": "Winner \u00b7 Desktop",
+          "src": "previews/trees_woods/woods_trees_winner_desktop.jpg",
+          "kb": 212
+        },
+        {
+          "label": "Mid-Woods \u00b7 Birch Hollow",
+          "src": "previews/trees_woods/woods_trees_winner_birch_hollow.jpg",
+          "kb": 132
+        },
+        {
+          "label": "Winner \u00b7 Mobile",
+          "src": "previews/trees_woods/woods_trees_winner_mobile.jpg",
+          "kb": 87
+        }
+      ],
+      "sheetKb": 596
+    },
+    {
+      "id": "woods_atmosphere_v2",
+      "level": "woods",
+      "levelTitle": "Level 2 \u00b7 The Dark Woods",
+      "category": "gauntlet",
+      "stage": 2,
+      "title": "Woods Deep Atmosphere, Mist, Sky & Undergrowth",
+      "rounds": "5 Rounds (R4\u2013R8)",
+      "status": "Converged",
+      "commit": "946fb8b",
+      "issueUrl": "https://github.com/khappucino/robotoarena/issues/447#issuecomment-7823476124",
+      "metrics": "Ref match dist 45.7 \u2192 11.0 \u00b7 Mobile dist 68.1 \u2192 14.6 \u00b7 Lum 26.2 vs ref 25.5",
+      "summary": "Added soft cratered cloud-veiled moon, 360\u00b0 midnight conifer horizon dome, drifting ground mist ribbons, volumetric flashlight beamShaft + dustMotes, single-draw-call sword-fern/bracken undergrowth, and rainwater trail puddles.",
+      "sheet": "previews/lighting_woods/woods_gauntlet_convergence.jpg",
+      "shots": [
+        {
+          "label": "Convergence Sheet (R4\u2013R8)",
+          "src": "previews/lighting_woods/woods_gauntlet_convergence.jpg",
+          "kb": 394
+        },
+        {
+          "label": "Winner \u00b7 Desktop",
+          "src": "previews/lighting_woods/woods_winner_desktop.jpg",
+          "kb": 148
+        },
+        {
+          "label": "Winner \u00b7 Boss Clearing",
+          "src": "previews/lighting_woods/woods_winner_boss.jpg",
+          "kb": 131
+        },
+        {
+          "label": "Winner \u00b7 Mobile",
+          "src": "previews/lighting_woods/woods_winner_mobile.jpg",
+          "kb": 62
+        }
+      ],
+      "sheetKb": 394
+    },
+    {
+      "id": "woods_lighting_v1",
+      "level": "woods",
+      "levelTitle": "Level 2 \u00b7 The Dark Woods",
+      "category": "gauntlet",
+      "stage": 1,
+      "title": "Woods Initial Lighting & Flashlight Sweep",
+      "rounds": "3 Rounds (R1\u2013R3)",
+      "status": "Baseline Pass",
+      "commit": "8398bcb",
+      "issueUrl": "https://github.com/khappucino/robotoarena/issues/447#issuecomment-7821136650",
+      "metrics": "Trailhead Lum 16.8 \u2192 28.8 \u00b7 Crushed blacks (<15) 66.3% \u2192 26% \u00b7 12+ WebGL variants",
+      "summary": "First multi-round lighting & flashlight sweep breaking Woods out of crushed-black darkness with smoky slate-blue mist, lifted moonlight, and a warm 35mm left-hand flashlight beam.",
+      "sheet": "previews/lighting_woods/woods_lighting_gauntlet.jpg",
+      "shots": [
+        {
+          "label": "Progression Sheet (R1\u2013R3)",
+          "src": "previews/lighting_woods/woods_lighting_gauntlet.jpg",
+          "kb": 401
+        }
+      ],
+      "sheetKb": 401
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "auto_chancla_positions",
+      "level": "positions",
+      "levelTitle": "Chancla Positions",
+      "category": "checkpoint",
+      "title": "Chancla Positions \u2014 Previews (3 sheets)",
+      "rounds": "3 preview sheets",
+      "status": "Live",
+      "commit": "",
+      "issueUrl": "https://github.com/khappucino/robotoarena/issues/449",
+      "metrics": "01 Design C Positions Desktop, 02 Design C Positions Mobile, 03 Design C Old Vs New Hero",
+      "summary": "Auto-discovered preview sheets from tooling/handoff/previews/chancla_positions/.",
+      "sheet": "previews/chancla_positions/03_design_C_old_vs_new_hero.jpg",
+      "sheetKb": 840,
+      "shots": [
+        {
+          "label": "01 Design C Positions Desktop",
+          "src": "previews/chancla_positions/01_design_C_positions_desktop.jpg",
+          "kb": 817
+        },
+        {
+          "label": "02 Design C Positions Mobile",
+          "src": "previews/chancla_positions/02_design_C_positions_mobile.jpg",
+          "kb": 604
+        },
+        {
+          "label": "03 Design C Old Vs New Hero",
+          "src": "previews/chancla_positions/03_design_C_old_vs_new_hero.jpg",
+          "kb": 840
+        }
+      ]
+    },
+    {
+      "id": "auto_chancla_samples",
+      "level": "samples",
+      "levelTitle": "Chancla Samples",
+      "category": "checkpoint",
+      "title": "Chancla Samples \u2014 Previews (6 sheets)",
+      "rounds": "6 preview sheets",
+      "status": "Live",
+      "commit": "",
+      "issueUrl": "https://github.com/khappucino/robotoarena/issues/449",
+      "metrics": "01 Overview 4 Designs, 02 Outline Styles 1 To 4, 03 Design A Classic Hot Pink, 04 Design B Dusty Rose Foam",
+      "summary": "Auto-discovered preview sheets from tooling/handoff/previews/chancla_samples/.",
+      "sheet": "previews/chancla_samples/06_design_D_jelly_strap_grime.jpg",
+      "sheetKb": 432,
+      "shots": [
+        {
+          "label": "01 Overview 4 Designs",
+          "src": "previews/chancla_samples/01_overview_4_designs.jpg",
+          "kb": 1156
+        },
+        {
+          "label": "02 Outline Styles 1 To 4",
+          "src": "previews/chancla_samples/02_outline_styles_1_to_4.jpg",
+          "kb": 774
+        },
+        {
+          "label": "03 Design A Classic Hot Pink",
+          "src": "previews/chancla_samples/03_design_A_classic_hot_pink.jpg",
+          "kb": 430
+        },
+        {
+          "label": "04 Design B Dusty Rose Foam",
+          "src": "previews/chancla_samples/04_design_B_dusty_rose_foam.jpg",
+          "kb": 412
+        },
+        {
+          "label": "05 Design C Striped Midsole",
+          "src": "previews/chancla_samples/05_design_C_striped_midsole.jpg",
+          "kb": 439
+        },
+        {
+          "label": "06 Design D Jelly Strap Grime",
+          "src": "previews/chancla_samples/06_design_D_jelly_strap_grime.jpg",
+          "kb": 432
+        }
+      ]
+    },
+    {
+      "id": "auto_chimps",
+      "level": "chimps",
+      "levelTitle": "Chimps",
+      "category": "checkpoint",
+      "title": "Chimps \u2014 Previews (9 sheets)",
+      "rounds": "9 preview sheets",
+      "status": "Live",
+      "commit": "",
+      "issueUrl": "https://github.com/khappucino/robotoarena/issues/449",
+      "metrics": "Checkpoint1 Statics Babychimp, Checkpoint2 Chimps Abc, Checkpoint3 Baboons Abc, Checkpoint4 Mandrills Abc",
+      "summary": "Auto-discovered preview sheets from tooling/handoff/previews/chimps/.",
+      "sheet": "previews/chimps/checkpoint8_partial_bosses.jpg",
+      "sheetKb": 97,
+      "shots": [
+        {
+          "label": "Checkpoint1 Statics Babychimp",
+          "src": "previews/chimps/checkpoint1_statics_babychimp.jpg",
+          "kb": 146
+        },
+        {
+          "label": "Checkpoint2 Chimps Abc",
+          "src": "previews/chimps/checkpoint2_chimps_abc.jpg",
+          "kb": 95
+        },
+        {
+          "label": "Checkpoint3 Baboons Abc",
+          "src": "previews/chimps/checkpoint3_baboons_abc.jpg",
+          "kb": 84
+        },
+        {
+          "label": "Checkpoint4 Mandrills Abc",
+          "src": "previews/chimps/checkpoint4_mandrills_abc.jpg",
+          "kb": 93
+        },
+        {
+          "label": "Checkpoint5 Gibbons Abc",
+          "src": "previews/chimps/checkpoint5_gibbons_abc.jpg",
+          "kb": 103
+        },
+        {
+          "label": "Checkpoint5 Partial Gibbons",
+          "src": "previews/chimps/checkpoint5_partial_gibbons.jpg",
+          "kb": 65
+        },
+        {
+          "label": "Checkpoint6 Capuchins Abc",
+          "src": "previews/chimps/checkpoint6_capuchins_abc.jpg",
+          "kb": 120
+        },
+        {
+          "label": "Checkpoint7 Drills Abc",
+          "src": "previews/chimps/checkpoint7_drills_abc.jpg",
+          "kb": 136
+        },
+        {
+          "label": "Checkpoint8 Partial Bosses",
+          "src": "previews/chimps/checkpoint8_partial_bosses.jpg",
+          "kb": 97
+        }
+      ]
+    },
+    {
+      "id": "auto_fungi",
+      "level": "fungi",
+      "levelTitle": "Fungi",
+      "category": "checkpoint",
+      "title": "Fungi \u2014 Previews (3 sheets)",
+      "rounds": "3 preview sheets",
+      "status": "Live",
+      "commit": "",
+      "issueUrl": "https://github.com/khappucino/robotoarena/issues/449",
+      "metrics": "Checkpoint7 Pets Imp, Qa Fungi Attacks, Qa Fungi Live",
+      "summary": "Auto-discovered preview sheets from tooling/handoff/previews/fungi/.",
+      "sheet": "previews/fungi/qa_fungi_attacks.jpg",
+      "sheetKb": 847,
+      "shots": [
+        {
+          "label": "Checkpoint7 Pets Imp",
+          "src": "previews/fungi/checkpoint7_pets_imp.jpg",
+          "kb": 140
+        },
+        {
+          "label": "Qa Fungi Attacks",
+          "src": "previews/fungi/qa_fungi_attacks.jpg",
+          "kb": 847
+        },
+        {
+          "label": "Qa Fungi Live",
+          "src": "previews/fungi/qa_fungi_live.jpg",
+          "kb": 101
+        }
+      ]
+    },
+    {
+      "id": "auto_house_dark_variants",
+      "level": "variants",
+      "levelTitle": "House Dark Variants",
+      "category": "checkpoint",
+      "title": "House Dark Variants \u2014 Previews (6 sheets)",
+      "rounds": "6 preview sheets",
+      "status": "Live",
+      "commit": "",
+      "issueUrl": "https://github.com/khappucino/robotoarena/issues/449",
+      "metrics": "00 Overview V1 To V5, 01 V1 Subtle Dimmer, 02 V2 35Mm Ref Match, 03 V3 Flashlight Chiaroscuro",
+      "summary": "Auto-discovered preview sheets from tooling/handoff/previews/house_dark_variants/.",
+      "sheet": "previews/house_dark_variants/05_V5_survival_horror_noir.jpg",
+      "sheetKb": 438,
+      "shots": [
+        {
+          "label": "00 Overview V1 To V5",
+          "src": "previews/house_dark_variants/00_overview_V1_to_V5.jpg",
+          "kb": 715
+        },
+        {
+          "label": "01 V1 Subtle Dimmer",
+          "src": "previews/house_dark_variants/01_V1_subtle_dimmer.jpg",
+          "kb": 573
+        },
+        {
+          "label": "02 V2 35Mm Ref Match",
+          "src": "previews/house_dark_variants/02_V2_35mm_ref_match.jpg",
+          "kb": 532
+        },
+        {
+          "label": "03 V3 Flashlight Chiaroscuro",
+          "src": "previews/house_dark_variants/03_V3_flashlight_chiaroscuro.jpg",
+          "kb": 506
+        },
+        {
+          "label": "04 V4 Midnight Moonlit Dread",
+          "src": "previews/house_dark_variants/04_V4_midnight_moonlit_dread.jpg",
+          "kb": 464
+        },
+        {
+          "label": "05 V5 Survival Horror Noir",
+          "src": "previews/house_dark_variants/05_V5_survival_horror_noir.jpg",
+          "kb": 438
+        }
+      ]
+    },
+    {
+      "id": "auto_house_eval",
+      "level": "eval",
+      "levelTitle": "House Eval",
+      "category": "checkpoint",
+      "title": "House Eval \u2014 Previews (2 sheets)",
+      "rounds": "2 preview sheets",
+      "status": "Live",
+      "commit": "",
+      "issueUrl": "https://github.com/khappucino/robotoarena/issues/449",
+      "metrics": "House Eval Enemies And Props, House Eval Rooms Desktop",
+      "summary": "Auto-discovered preview sheets from tooling/handoff/previews/house_eval/.",
+      "sheet": "previews/house_eval/house_eval_rooms_desktop.jpg",
+      "sheetKb": 645,
+      "shots": [
+        {
+          "label": "House Eval Enemies And Props",
+          "src": "previews/house_eval/house_eval_enemies_and_props.jpg",
+          "kb": 661
+        },
+        {
+          "label": "House Eval Rooms Desktop",
+          "src": "previews/house_eval/house_eval_rooms_desktop.jpg",
+          "kb": 645
+        }
+      ]
+    },
+    {
+      "id": "auto_woods_wendigo",
+      "level": "wendigo",
+      "levelTitle": "Woods Wendigo",
+      "category": "checkpoint",
+      "title": "Woods Wendigo \u2014 Previews (2 sheets)",
+      "rounds": "2 preview sheets",
+      "status": "Live",
+      "commit": "",
+      "issueUrl": "https://github.com/khappucino/robotoarena/issues/449",
+      "metrics": "Wendigo 15 Stages, Wendigo Live Progression",
+      "summary": "Auto-discovered preview sheets from tooling/handoff/previews/woods_wendigo/.",
+      "sheet": "previews/woods_wendigo/wendigo_live_progression.jpg",
+      "sheetKb": 324,
+      "shots": [
+        {
+          "label": "Wendigo 15 Stages",
+          "src": "previews/woods_wendigo/wendigo_15_stages.jpg",
+          "kb": 163
+        },
+        {
+          "label": "Wendigo Live Progression",
+          "src": "previews/woods_wendigo/wendigo_live_progression.jpg",
+          "kb": 324
+        }
+      ]
+    }
+  ]
+}

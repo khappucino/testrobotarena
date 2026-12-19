@@ -1,0 +1,44 @@
+{
+  "stem": "mon_bfchild",
+  "level": "woods",
+  "cols": 12,
+  "rows": 7,
+  "cell": 320,
+  "gutter": 3,
+  "totalFrames": 77,
+  "fps": 24,
+  "nativeKeyframes": {
+    "idle": 4,
+    "taunt": 4,
+    "throw": 4,
+    "laugh": 4,
+    "scared": 4
+  },
+  "states": {
+    "idle": {
+      "start": 0,
+      "count": 16,
+      "fps": 12
+    },
+    "taunt": {
+      "start": 16,
+      "count": 16,
+      "fps": 24
+    },
+    "throw": {
+      "start": 32,
+      "count": 13,
+      "fps": 24
+    },
+    "laugh": {
+      "start": 45,
+      "count": 16,
+      "fps": 24
+    },
+    "scared": {
+      "start": 61,
+      "count": 16,
+      "fps": 24
+    }
+  }
+}
